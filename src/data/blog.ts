@@ -1155,6 +1155,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#dc2626',
     heroIcon: 'H',
   },
+  {
+    title: 'Unpaid Leave and Your Paycheck: What a Week Off Really Costs (2026)',
+    slug: 'unpaid-leave-paycheck-cost',
+    publishDate: '2026-11-30',
+    excerpt: 'On a $60,000 salary, one unpaid week cuts gross pay by $1,153.85 but take-home by only $927.12, and 12 weeks of unpaid FMLA leave costs $11,125.38 in Texas. See the cost by salary and state, plus the premium bill most people forget.',
+    keywords: 'unpaid leave paycheck, how much will unpaid leave cost me, unpaid FMLA leave pay, leave without pay taxes, unpaid leave health insurance premiums, unpaid time off calculator, docking exempt salary',
+    readingTime: '10 min read',
+    heroColor: '#7c3aed',
+    heroIcon: 'U',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
