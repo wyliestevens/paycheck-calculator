@@ -1165,6 +1165,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#7c3aed',
     heroIcon: 'U',
   },
+  {
+    title: 'How Much Is a $1 Raise After Taxes? 2026 Math by Wage and State',
+    slug: '1-dollar-raise-after-taxes',
+    publishDate: '2026-12-02',
+    excerpt: 'A $1 an hour raise adds $2,080 a year before taxes. At $20 an hour in Texas you keep $1,671.28, or $64.28 per biweekly check. See the math by wage, state, and hours, plus when a 3% raise beats $1.',
+    keywords: '$1 raise after taxes, how much is a $1 raise per year, 1 dollar raise per hour, $1 an hour raise per paycheck, is a $1 raise good, $1 raise vs 3 percent raise',
+    readingTime: '10 min read',
+    heroColor: '#d97706',
+    heroIcon: '+',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
