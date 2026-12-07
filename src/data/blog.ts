@@ -1176,6 +1176,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#d97706',
     heroIcon: '+',
   },
+  {
+    title: 'Registered Nurse Take-Home Pay by State: 2026 Salary After Taxes',
+    slug: 'registered-nurse-take-home-pay-by-state',
+    publishDate: '2026-12-07',
+    excerpt: 'The median registered nurse earns $97,550 and keeps $77,456.43 in a no-tax state in 2026, or $2,979.09 every two weeks. See RN take-home at each state\'s median wage, the 12-hour shift math, and what an extra shift really nets.',
+    keywords: 'registered nurse take home pay, nurse salary after taxes, RN take home pay by state, how much do nurses make after taxes, nurse biweekly paycheck, nurse overtime taxes, 12 hour shift nurse pay',
+    readingTime: '11 min read',
+    heroColor: '#be185d',
+    heroIcon: '+',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
