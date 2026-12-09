@@ -1186,6 +1186,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#be185d',
     heroIcon: '+',
   },
+  {
+    title: '$50,000 a Year After Taxes: Take-Home Pay in Every State (2026)',
+    slug: '50000-salary-after-taxes-by-state',
+    publishDate: '2026-12-09',
+    excerpt: 'A single filer on $50,000 keeps $42,355 in a no-tax state in 2026, or $1,629.04 every two weeks, and $38,521.19 in Oregon. See all 50 states, per-check pay by schedule, and what head of household status and a 401(k) change.',
+    keywords: '$50,000 a year after taxes, 50k salary after taxes, 50000 salary take home pay, $50,000 biweekly paycheck after taxes, 50k a year is how much an hour, $50,000 after taxes by state, 50000 a year monthly take home',
+    readingTime: '10 min read',
+    heroColor: '#0891b2',
+    heroIcon: '$',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
