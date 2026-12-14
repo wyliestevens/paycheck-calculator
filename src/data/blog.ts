@@ -1197,6 +1197,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#0891b2',
     heroIcon: '$',
   },
+  {
+    title: 'Teacher Take-Home Pay by State: 2026 Salary After Taxes and Pension',
+    slug: 'teacher-take-home-pay-by-state',
+    publishDate: '2026-12-14',
+    excerpt: 'The median high school teacher earns $72,040 and keeps $59,510.14 in a no-tax state in 2026, or $2,288.85 every two weeks. See all 50 states, how TRS and CalSTRS pension deductions change the check, and 10 vs 12 month pay.',
+    keywords: 'teacher take home pay, teacher salary after taxes, teacher take home pay by state, how much do teachers make after taxes, teacher biweekly paycheck, teacher pension deduction, do teachers pay social security, 10 month vs 12 month teacher pay',
+    readingTime: '11 min read',
+    heroColor: '#4f46e5',
+    heroIcon: 'A',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
