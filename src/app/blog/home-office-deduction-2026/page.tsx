@@ -5,19 +5,57 @@ import ArticleMeta from '@/components/ArticleMeta'
 export const metadata: Metadata = {
   title: { absolute: 'Home Office Deduction 2026: Who Can Claim It (and Who Cannot)' },
   description:
-    'The home office deduction saves self-employed workers up to $1,500 per year — but employees cannot claim it since 2018. Here\'s who qualifies, the two calculation methods, and a full worked example.',
+    'W-2 employees cannot claim a home office deduction in 2026. Freelancers can, and a $3,240 deduction cut one designer\u2019s federal tax by $746.87. Full math inside.',
   alternates: { canonical: '/blog/home-office-deduction-2026' },
   keywords:
-    'home office deduction 2026, can I deduct home office, home office tax deduction, self-employed home office, Form 8829, simplified home office method, remote work tax deduction 2026',
+    'home office deduction 2026, can I deduct home office, home office tax deduction, self-employed home office, Form 8829, simplified home office method, remote work tax deduction 2026, home office stipend taxable',
   openGraph: {
     type: 'article',
     url: '/blog/home-office-deduction-2026',
     images: [{ url: '/og/blog/home-office-deduction-2026', width: 1200, height: 630 }],
     title: 'Home Office Deduction 2026: Who Can Claim It (and Who Cannot)',
     description:
-      'Self-employed workers can deduct their home office. Employees cannot — a rule that caught millions of remote workers off guard after 2018. Here\'s the full breakdown.',
+      'Employees are shut out of the federal home office deduction for good. Freelancers can claim it. Here is who qualifies, both methods, and the real dollar savings.',
   },
 }
+
+const p = { fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' } as const
+const h2 = { fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' } as const
+const h3 = { fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.5rem', marginBottom: '0.5rem' } as const
+const ul = { fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' } as const
+const li = { marginBottom: '0.75rem' } as const
+const link = { color: '#2563eb', textDecoration: 'underline' } as const
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
+const th = { padding: '0.75rem 1rem', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' } as const
+const td = { padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' } as const
+const mono = "'JetBrains Mono', monospace"
+const calcBox = {
+  background: '#f8fafc',
+  border: '1px solid #e2e8f0',
+  borderRadius: '8px',
+  padding: '1rem 1.25rem',
+  marginBottom: '1.5rem',
+  fontFamily: mono,
+  fontSize: '0.875rem',
+  color: '#1e293b',
+  lineHeight: 1.8,
+  overflowX: 'auto',
+  whiteSpace: 'pre',
+} as const
+
+const stipendRows: [string, string, string, string, string, string][] = [
+  ['Texas', '$61,592.50', '$62,436.70', '$844.20', '$355.80', '/texas'],
+  ['Florida', '$61,592.50', '$62,436.70', '$844.20', '$355.80', '/florida'],
+  ['Ohio', '$60,246.38', '$61,057.58', '$811.20', '$388.80', '/ohio'],
+  ['North Carolina', '$59,108.73', '$59,905.05', '$796.32', '$403.68', '/north-carolina'],
+  ['Colorado', '$58,934.90', '$59,726.30', '$791.40', '$408.60', '/colorado'],
+  ['Illinois', '$57,880.00', '$58,664.80', '$784.80', '$415.20', '/illinois'],
+  ['Massachusetts', '$57,842.50', '$58,626.70', '$784.20', '$415.80', '/massachusetts'],
+  ['Georgia', '$58,322.80', '$59,104.72', '$781.92', '$418.08', '/georgia'],
+  ['New York', '$57,886.65', '$58,660.65', '$774.00', '$426.00', '/new-york'],
+  ['Oregon', '$55,571.19', '$56,310.39', '$739.20', '$460.80', '/oregon'],
+  ['California', '$58,479.87', '$59,212.47', '$732.60', '$467.40', '/california'],
+]
 
 export default function HomeOfficeDeduction2026() {
   return (
@@ -34,37 +72,30 @@ export default function HomeOfficeDeduction2026() {
           xmlns="http://www.w3.org/2000/svg"
           style={{ width: '100%', height: 'auto', borderRadius: '12px' }}
           role="img"
-          aria-label="Home office deduction illustration showing a house with a desk inside"
+          aria-label="A house with a desk inside, split into a W-2 side marked no deduction and a freelancer side marked deduction allowed"
         >
-          <rect width="600" height="200" rx="12" fill="#0f766e" />
+          <rect width="600" height="200" rx="12" fill="#0891b2" />
           <rect x="20" y="20" width="560" height="160" rx="8" fill="rgba(255,255,255,0.08)" />
-
-          {/* House outline */}
-          <polygon points="80,155 80,95 110,70 140,95 140,155" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
-          {/* Roof peak */}
-          <polygon points="72,97 110,62 148,97" fill="rgba(255,255,255,0.25)" />
-          {/* Door */}
-          <rect x="100" y="130" width="20" height="25" rx="2" fill="rgba(255,255,255,0.3)" />
-          {/* Window */}
-          <rect x="84" y="108" width="16" height="14" rx="2" fill="rgba(255,255,255,0.3)" />
-          <line x1="92" y1="108" x2="92" y2="122" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
-          <line x1="84" y1="115" x2="100" y2="115" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
-
-          {/* Dollar deduction symbol */}
-          <circle cx="200" cy="100" r="32" fill="rgba(255,255,255,0.15)" />
-          <text x="200" y="108" textAnchor="middle" fontSize="28" fontWeight="700" fill="#fff" fontFamily="monospace">−$</text>
-
-          {/* Arrow right */}
-          <line x1="248" y1="100" x2="295" y2="100" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeDasharray="6,4" />
-          <polygon points="295,93 310,100 295,107" fill="rgba(255,255,255,0.5)" />
-
-          {/* Info blocks */}
-          <rect x="320" y="50" width="240" height="100" rx="8" fill="rgba(255,255,255,0.12)" />
-          <text x="440" y="78" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" fontFamily="sans-serif">Simplified Method</text>
-          <text x="440" y="97" textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.85)" fontFamily="monospace">$5 × sq ft (max 300)</text>
-          <line x1="340" y1="108" x2="540" y2="108" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-          <text x="440" y="125" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" fontFamily="sans-serif">Regular Method</text>
-          <text x="440" y="142" textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.85)" fontFamily="monospace">Actual home expenses</text>
+          {/* House */}
+          <polygon points="60,100 120,55 180,100" fill="rgba(255,255,255,0.3)" />
+          <rect x="72" y="100" width="96" height="62" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
+          {/* Desk and monitor */}
+          <rect x="88" y="140" width="64" height="5" fill="#fff" />
+          <rect x="92" y="145" width="4" height="17" fill="#fff" />
+          <rect x="144" y="145" width="4" height="17" fill="#fff" />
+          <rect x="104" y="118" width="32" height="20" rx="2" fill="rgba(255,255,255,0.85)" />
+          <text x="120" y="178" textAnchor="middle" fontSize="11" fill="rgba(255,255,255,0.8)" fontFamily="sans-serif">Exclusive + regular use</text>
+          {/* W-2 card */}
+          <rect x="215" y="45" width="165" height="110" rx="8" fill="rgba(255,255,255,0.12)" />
+          <text x="297" y="75" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="sans-serif">W-2 employee</text>
+          <circle cx="297" cy="108" r="20" fill="none" stroke="#fff" strokeWidth="3" />
+          <line x1="283" y1="94" x2="311" y2="122" stroke="#fff" strokeWidth="3" />
+          <text x="297" y="145" textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.85)" fontFamily="monospace">$0 federal</text>
+          {/* Freelancer card */}
+          <rect x="400" y="45" width="165" height="110" rx="8" fill="rgba(255,255,255,0.2)" />
+          <text x="482" y="75" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="sans-serif">Freelancer</text>
+          <polyline points="468,108 478,118 498,96" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="482" y="145" textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.85)" fontFamily="monospace">$5/sq ft or actual</text>
         </svg>
       </div>
 
@@ -82,32 +113,52 @@ export default function HomeOfficeDeduction2026() {
 
       <ArticleMeta slug="home-office-deduction-2026" />
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        When millions of office workers were sent home in 2020, a lot of them assumed they could finally deduct their home office on their taxes. Many were wrong. The home office deduction is one of the most misunderstood tax breaks in the U.S. tax code — because a major rule change in 2018 eliminated it for <strong>most employees</strong>.
-      </p>
+      {/* In short */}
+      <div
+        style={{
+          background: '#ecfeff',
+          border: '1px solid #a5f3fc',
+          borderRadius: '12px',
+          padding: '1.25rem 1.5rem',
+          marginBottom: '2rem',
+        }}
+      >
+        <p style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#0891b2', marginBottom: '0.5rem' }}>
+          In short
+        </p>
+        <p style={{ fontSize: '1.0625rem', lineHeight: 1.7, color: '#1e293b', margin: 0 }}>
+          If you get a W-2, you cannot deduct a home office on your 2026 federal return, and that ban is now permanent. If you are self-employed, you can. The simplified method is <strong>$5 per square foot, up to 300 square feet ($1,500)</strong>. In our worked example, a Texas freelancer earning $75,000 who deducts $3,240 of actual home costs cuts federal tax by <strong>$746.87</strong>, because the deduction lowers both self-employment tax and income tax.
+        </p>
+      </div>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Here is the quick answer: if you are a <strong>W-2 employee</strong>, you cannot claim the home office deduction in 2026 — no matter how much you work from home. If you are <strong>self-employed</strong> or a <strong>freelancer</strong> (filing a Schedule C), you can — and it can save you hundreds or thousands of dollars a year.
+      <p style={p}>
+        Millions of people now work from a spare bedroom. Most of them assume that room is worth something at tax time. For employees, it is not, at least on the federal return. For freelancers and side-gig workers, it can be worth several hundred dollars a year, and more if you live somewhere expensive.
       </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        This guide explains the rules, both calculation methods, and walks through a real dollar example so you know exactly what you can save.
+      <p style={p}>
+        This guide covers who qualifies, how both IRS methods work, a simple rule for picking the better one, and what a W-2 employee can do instead. The paycheck figures come from this site&rsquo;s own calculator for a single filer taking the{' '}
+        <a href="/blog/standard-deduction-vs-itemized-deductions" style={link}>standard deduction</a> of $16,100 in 2026.
       </p>
 
       {/* Section 1 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        The Rule That Changed Everything: 2018 Tax Reform
-      </h2>
+      <h2 style={h2}>Can W-2 employees deduct a home office in 2026?</h2>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Before 2018, W-2 employees could deduct unreimbursed work expenses — including a home office — as a <strong>miscellaneous itemized deduction</strong>. That deduction was eliminated by the Tax Cuts and Jobs Act of 2017 (TCJA), which took effect for the 2018 tax year.
+      <p style={p}>
+        No. Before 2018, employees could deduct unreimbursed job costs, including a home office, as a miscellaneous itemized deduction above 2% of income. The 2017 tax law suspended that deduction through 2025. The 2025 tax law (the One Big Beautiful Bill Act) then made the elimination permanent. An IRS presenter put it plainly in the agency&rsquo;s{' '}
+        <a href="https://www.irs.gov/newsroom/understanding-the-working-families-tax-cuts-individual-tax-provisions-youtube-video-text-script" {...ext} style={link}>Working Families Tax Cuts webinar</a>: the elimination of that miscellaneous deduction &ldquo;is made permanent.&rdquo;
       </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The TCJA suspended all employee business expense deductions through 2025. The current tax rules extend this suspension, so employees still cannot deduct home office costs in 2026.{' '}
-        <a href="https://www.irs.gov/taxtopics/tc509" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          (IRS Topic 509 — Business Use of Home)
-        </a>
+      <p style={p}>
+        The December 2026 edition of{' '}
+        <a href="https://www.irs.gov/publications/p529" {...ext} style={link}>IRS Publication 529</a>{' '}
+        says you can no longer claim any miscellaneous itemized deduction subject to the 2% limit, including unreimbursed employee expenses. It lists only four groups that can still deduct some job costs on Form 2106:
+      </p>
+      <ul style={ul}>
+        <li style={li}>Armed Forces reservists</li>
+        <li style={li}>Qualified performing artists</li>
+        <li style={li}>Fee-basis state or local government officials</li>
+        <li style={li}>Employees with impairment-related work expenses</li>
+      </ul>
+      <p style={p}>
+        Starting in 2026, Publication 529 also lets eligible K-12 educators deduct qualifying classroom expenses as an itemized deduction, in addition to the smaller above-the-line amount. That covers supplies and similar costs, not a general home office.
       </p>
 
       <div
@@ -120,78 +171,101 @@ export default function HomeOfficeDeduction2026() {
         }}
       >
         <p style={{ fontSize: '1rem', color: '#dc2626', fontWeight: 600, marginBottom: '0.25rem' }}>
-          W-2 Employees Cannot Claim This Deduction
+          Common mistake: claiming it anyway
         </p>
         <p style={{ fontSize: '0.9375rem', color: '#475569', margin: 0, lineHeight: 1.6 }}>
-          If your employer issues you a W-2, you cannot deduct your home office in 2026 — even if you work from home full-time, even if your employer requires it, and even if you pay for your own internet and desk chair. The deduction is only available to self-employed individuals.
+          Some remote employees open a Schedule C just to claim their home office. If you have no self-employment income, there is no business to deduct it against, and the IRS can disallow it and charge interest on the tax you owe. It does not matter that your employer requires you to work from home.
         </p>
       </div>
 
       {/* Section 2 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Who Can Claim the Home Office Deduction in 2026
-      </h2>
+      <h2 style={h2}>Is a home office stipend from my employer taxable?</h2>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        You can claim the home office deduction if you are self-employed and file a <strong>Schedule C</strong> with your federal tax return. This includes:
+      <p style={p}>
+        Since you cannot deduct the room, the best move for an employee is to get your employer to cover costs. How they pay you matters a lot. Under the rules in{' '}
+        <a href="https://www.irs.gov/publications/p15" {...ext} style={link}>IRS Publication 15, section 5</a>, there are two kinds of payment:
       </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Freelancers and independent contractors</strong> — graphic designers, writers, consultants, developers, and others who receive{' '}
-          <a href="/blog/w2-vs-1099-taxes" style={{ color: '#2563eb', textDecoration: 'underline' }}>1099 income</a>
+      <ul style={ul}>
+        <li style={li}>
+          <strong>Accountable plan reimbursement.</strong> You spent the money on allowable work costs, you prove it to your employer within a reasonable time, and you return any excess. These payments are not wages. No income tax, no Social Security, no Medicare. You keep every dollar.
         </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Gig workers</strong> — Uber drivers, DoorDash couriers, Etsy sellers, and other platform workers who report self-employment income
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Sole proprietors</strong> — anyone who owns and operates their own unincorporated business
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Self-employed partners</strong> in a partnership who use part of their home for business
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>S-corporation shareholders</strong> who are also employees of their own S-corp (with an accountable plan — this gets complicated, and a tax professional is recommended)
+        <li style={li}>
+          <strong>Flat stipend (nonaccountable plan).</strong> A fixed amount paid whether or not you show receipts. The IRS treats it as supplemental wages, subject to income tax, Social Security, and Medicare. It shows up in Box 1 of your W-2.
         </li>
       </ul>
+      <p style={p}>
+        To see the gap in dollars, we ran a $100 a month stipend ($1,200 a year) through our calculator for someone earning $75,000. The table shows annual take-home without and with the stipend, how much of the $1,200 you actually keep, and how much goes to tax.
+      </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        If you have both a W-2 job and a self-employed side business, you can still claim the home office deduction — but only for the portion of your home used for the <em>self-employed</em> work, not the W-2 job.
+      <div style={{ overflowX: 'auto', marginBottom: '1rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9375rem', border: '1px solid #e2e8f0' }}>
+          <thead>
+            <tr style={{ background: '#f8fafc' }}>
+              <th style={{ ...th, textAlign: 'left' }}>State</th>
+              <th style={{ ...th, textAlign: 'right' }}>Take-home at $75,000</th>
+              <th style={{ ...th, textAlign: 'right' }}>With $1,200 stipend</th>
+              <th style={{ ...th, textAlign: 'right' }}>You keep</th>
+              <th style={{ ...th, textAlign: 'right' }}>Lost to tax</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stipendRows.map(([name, base, withS, kept, lost, href], i) => (
+              <tr key={name} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                <td style={td}>
+                  <a href={href} style={link}>{name}</a>
+                </td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{base}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{withS}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono, color: '#059669' }}>{kept}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono, color: '#dc2626' }}>{lost}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: '0.875rem', color: '#94a3b8', marginBottom: '1.5rem' }}>
+        Single filer, standard deduction, 2026 federal brackets, state tables from this site&rsquo;s calculator. Figures are annual tax owed, not per-check withholding.
+      </p>
+      <p style={p}>
+        In every state, $264 of the $1,200 goes to federal income tax (22% bracket) and $91.80 goes to Social Security and Medicare (7.65%). State tax takes the rest, from $0 in{' '}
+        <a href="/texas" style={link}>Texas</a> and Florida to $111.60 in{' '}
+        <a href="/california" style={link}>California</a>. So a California worker keeps about 61 cents of each stipend dollar, while an accountable plan would let them keep all of it.
+      </p>
+      <p style={p}>
+        <strong>Decision rule:</strong> if your employer offers a flat stipend, ask whether it can be paid as a reimbursement against receipts instead. It costs the company nothing extra, and it also saves the employer its own 7.65% share of payroll tax. If you are weighing a remote offer against an office job, our{' '}
+        <a href="/blog/remote-work-and-state-taxes" style={link}>remote work and state taxes guide</a> covers which state gets to tax your pay.
       </p>
 
       {/* Section 3 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        The Two Requirements: Exclusive and Regular Use
-      </h2>
+      <h2 style={h2}>Who can claim the home office deduction?</h2>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        To qualify, your home office must meet two tests set by the IRS:
+      <p style={p}>
+        You can claim it if you have self-employment income reported on Schedule C. That includes:
+      </p>
+      <ul style={ul}>
+        <li style={li}>
+          <strong>Freelancers and independent contractors</strong> who receive{' '}
+          <a href="/blog/w2-vs-1099-taxes" style={link}>1099 income</a>
+        </li>
+        <li style={li}>
+          <strong>Gig and platform workers</strong> who run the business side from home. See our{' '}
+          <a href="/blog/side-hustle-taxes-gig-workers" style={link}>side hustle tax guide</a> for the rest of the picture.
+        </li>
+        <li style={li}><strong>Sole proprietors</strong> of an unincorporated business</li>
+        <li style={li}><strong>Partners</strong>, who claim qualifying costs through the partnership rules</li>
+      </ul>
+      <p style={p}>
+        If you have a W-2 job and a side business, you can deduct the space you use for the side business. The space still has to pass the tests below, and the deduction can only offset the side business income.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Exclusive use:</strong> The space must be used <em>only</em> for business. A dedicated room you use solely as your office qualifies. A kitchen table where you also eat meals does not — even if you work there every day.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Regular use:</strong> You must use the space consistently for business, not just occasionally. There is no specific hour minimum, but the IRS looks for a pattern of regular business activity.
-        </li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Additionally, for most self-employed workers, the home office must be your <strong>principal place of business</strong> — meaning it is where you conduct the majority of your business activities, or where you regularly meet with clients or customers.{' '}
-        <a href="https://www.irs.gov/publications/p587" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          (IRS Publication 587 — Business Use of Your Home)
-        </a>
+      <h3 style={h3}>The tests your space must pass</h3>
+      <p style={p}>
+        According to{' '}
+        <a href="https://www.irs.gov/publications/p587" {...ext} style={link}>IRS Publication 587</a>, you must use part of your home <strong>regularly and exclusively</strong> for business, and it must be your <strong>principal place of business</strong> or a place where you regularly meet clients. A spare room used only as an office passes. A dining table where your family eats does not, even if you work there eight hours a day. A guest room that hosts visitors twice a year fails the exclusive test too.
       </p>
 
       {/* Section 4 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Method 1: The Simplified Method
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The <strong>Simplified Method</strong> was introduced in 2013 to make the calculation easier. The math is straightforward:
-      </p>
+      <h2 style={h2}>How does the simplified method work?</h2>
 
       <div
         style={{
@@ -203,327 +277,205 @@ export default function HomeOfficeDeduction2026() {
           textAlign: 'center',
         }}
       >
-        <p style={{ fontSize: '1.25rem', fontWeight: 700, color: '#059669', margin: '0 0 0.25rem 0', fontFamily: "'JetBrains Mono', monospace" }}>
-          $5 × square footage of home office
+        <p style={{ fontSize: '1.25rem', fontWeight: 700, color: '#059669', margin: '0 0 0.25rem 0', fontFamily: mono }}>
+          $5 &times; office square feet
         </p>
-        <p style={{ fontSize: '0.875rem', color: '#475569', margin: 0 }}>Maximum deduction: $1,500 (capped at 300 square feet)</p>
+        <p style={{ fontSize: '0.875rem', color: '#475569', margin: 0 }}>Area capped at 300 square feet, so the most you can deduct is $1,500</p>
       </div>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        For example, if your dedicated home office is 200 square feet, your deduction is:
+      <p style={p}>
+        Publication 587 sets the $5 rate and the 300 square foot cap. A 150 square foot office gives you $750. You enter it straight on Schedule C, with no Form 8829.
       </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem', borderLeft: '3px solid #0f766e' }}>
-        200 sq ft × $5 = <strong>$1,000 deduction</strong>
+      <p style={p}>
+        The trade-offs: you cannot deduct depreciation for that year (the IRS treats it as zero), you cannot carry an unused amount forward, and the deduction cannot exceed the gross income from the business minus your other business expenses. The upside is no receipts for rent or utilities and nothing to recapture when you sell a home you own.
       </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        <strong>Pros of the Simplified Method:</strong>
-      </p>
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>No need to track actual home expenses</li>
-        <li style={{ marginBottom: '0.5rem' }}>No depreciation to calculate or recapture when you sell your home</li>
-        <li style={{ marginBottom: '0.5rem' }}>Fast and easy to calculate</li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        <strong>Cons of the Simplified Method:</strong>
-      </p>
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Capped at $1,500 — homeowners with large offices or high housing costs often do better with the Regular Method</li>
-        <li style={{ marginBottom: '0.5rem' }}>You cannot carry over unused deductions to future years</li>
-      </ul>
 
       {/* Section 5 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Method 2: The Regular (Actual Expense) Method
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The <strong>Regular Method</strong> — also called the Actual Expense Method — lets you deduct a percentage of your actual home costs based on how much of your home is used for business. This is done using{' '}
-        <a href="https://www.irs.gov/forms-pubs/about-form-8829" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          IRS Form 8829
-        </a>.
+      <h2 style={h2}>How does the regular (actual expense) method work?</h2>
+      <p style={p}>
+        The regular method uses{' '}
+        <a href="https://www.irs.gov/forms-pubs/about-form-8829" {...ext} style={link}>Form 8829</a>. You find your business-use percentage (office square feet divided by total home square feet) and apply it to indirect costs for the whole home: rent or mortgage interest, property tax, insurance, utilities, and general repairs. Direct costs that benefit only the office, such as painting that room, are deductible in full. Homeowners can also depreciate the business share of the building (not the land), which is recaptured as ordinary income when you sell.
+      </p>
+      <p style={p}>
+        If your home costs are more than your business income allows in a given year, the excess carries forward to the next year you use the regular method. That is something the simplified method cannot do.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        <strong>Step 1 — Calculate your business-use percentage:</strong>
+      <h3 style={h3}>Which method should you use?</h3>
+      <p style={p}>
+        Here is a quick test most guides skip. Add up your yearly home costs that the regular method counts (rent, or mortgage interest plus property tax, plus insurance and utilities). Divide by your home&rsquo;s total square feet. That is your cost per square foot per year.
+      </p>
+      <ul style={ul}>
+        <li style={li}><strong>Above $5:</strong> the regular method gives a bigger deduction for the same office.</li>
+        <li style={li}><strong>Below $5:</strong> the simplified method wins, and it is less work.</li>
+        <li style={li}><strong>Office over 300 square feet:</strong> the regular method can count the whole space, so it usually wins even near $5.</li>
+      </ul>
+      <p style={p}>
+        A renter paying $2,000 a month for 1,200 square feet is at $20 per square foot from rent alone, four times the simplified rate. Most renters in cities clear $5 easily. A homeowner with a paid-off house in a low-tax area may not. You can switch methods from year to year.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem', borderLeft: '3px solid #0f766e' }}>
-        Business-use % = Home office square footage ÷ Total home square footage
-        <br />
-        Example: 200 sq ft office ÷ 1,500 sq ft total home = <strong>13.3%</strong>
+      {/* Section 6: Worked example */}
+      <h2 style={h2}>How much does the home office deduction actually save?</h2>
+      <p style={p}>
+        Maya is a freelance graphic designer in{' '}
+        <a href="/texas" style={link}>Texas</a>, which has no state income tax. Her net profit before any home office deduction is $75,000. She rents a 1,200 square foot apartment for $2,000 a month ($24,000 a year), pays $1,920 a year in utilities, and uses a 150 square foot bedroom only as her office. She is single and takes the standard deduction.
+      </p>
+      <p style={p}>
+        Her business-use share is 150 &divide; 1,200 = 12.5%. Under the regular method that is 12.5% of $24,000 rent ($3,000) plus 12.5% of $1,920 utilities ($240), for a <strong>$3,240</strong> deduction. The simplified method gives 150 &times; $5 = <strong>$750</strong>. Here is the full federal math with the regular method, using the 2026 brackets and $16,100 standard deduction, the 92.35% self-employment base from{' '}
+        <a href="https://www.irs.gov/taxtopics/tc554" {...ext} style={link}>IRS Topic 554</a>, the 15.3% rate from the{' '}
+        <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" {...ext} style={link}>IRS self-employment tax page</a>, and the 20% deduction for{' '}
+        <a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" {...ext} style={link}>qualified business income</a>.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        <strong>Step 2 — Apply that percentage to your eligible home expenses:</strong>
+      <div style={calcBox}>
+{`Net profit before home office         $75,000.00
+Home office deduction (regular)       - $3,240.00
+Net profit                            $71,760.00
+
+Self-employment tax
+  $71,760.00 x 92.35%                 $66,270.36
+  Social Security 12.4%                $8,217.52
+  Medicare 2.9%                        $1,921.84
+  SE tax                              $10,139.36
+
+Income tax
+  Net profit                          $71,760.00
+  Less half of SE tax                 - $5,069.68
+  Adjusted gross income               $66,690.32
+  Less standard deduction            - $16,100.00
+  Taxable income before QBI           $50,590.32
+  QBI deduction (20% x $50,590.32)    - $10,118.06
+  Taxable income                      $40,472.26
+  10% on first $12,400                 $1,240.00
+  12% on $28,072.26                    $3,368.67
+  Income tax                           $4,608.67
+
+Total federal tax                     $14,748.03
+Left after federal tax                $57,011.97`}
+      </div>
+      <p style={p}>
+        The QBI deduction is limited to 20% of taxable income before QBI when that is smaller than 20% of business income, which it is here. Running the same steps with no home office deduction and with the $750 simplified amount gives this:
       </p>
 
       <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9375rem', border: '1px solid #e2e8f0' }}>
           <thead>
             <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Expense</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Annual Cost</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>@ 13.3% Business</th>
+              <th style={{ ...th, textAlign: 'left' }}>Maya, Texas, $75,000 profit</th>
+              <th style={{ ...th, textAlign: 'right' }}>No deduction</th>
+              <th style={{ ...th, textAlign: 'right' }}>Simplified ($750)</th>
+              <th style={{ ...th, textAlign: 'right' }}>Regular ($3,240)</th>
             </tr>
           </thead>
           <tbody>
             {[
-              ['Rent', '$18,000', '$2,394'],
-              ['Electricity & gas', '$2,400', '$319'],
-              ['Internet (direct — 100%)', '$1,200', '$1,200'],
-              ['Renter\'s insurance', '$240', '$32'],
-            ].map(([label, cost, deduction], i) => (
+              ['Self-employment tax', '$10,597.16', '$10,491.19', '$10,139.36'],
+              ['Federal income tax', '$4,897.74', '$4,830.82', '$4,608.67'],
+              ['Total federal tax', '$15,494.90', '$15,322.01', '$14,748.03'],
+            ].map(([label, a, b, c], i) => (
               <tr key={label} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{label}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'right', fontFamily: "'JetBrains Mono', monospace", color: '#475569' }}>{cost}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'right', fontFamily: "'JetBrains Mono', monospace", color: '#059669' }}>{deduction}</td>
+                <td style={td}>{label}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{a}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{b}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{c}</td>
               </tr>
             ))}
             <tr style={{ background: '#f0fdf4' }}>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', fontWeight: 700, color: '#1e293b' }}>Total Home Office Deduction</td>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', textAlign: 'right', color: '#475569' }}></td>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', textAlign: 'right', fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: '#059669' }}>$3,945</td>
+              <td style={{ ...td, fontWeight: 700, color: '#1e293b', borderTop: '2px solid #e2e8f0' }}>Federal tax saved</td>
+              <td style={{ ...td, textAlign: 'right', fontFamily: mono, borderTop: '2px solid #e2e8f0' }}>$0</td>
+              <td style={{ ...td, textAlign: 'right', fontFamily: mono, fontWeight: 700, color: '#059669', borderTop: '2px solid #e2e8f0' }}>$172.89</td>
+              <td style={{ ...td, textAlign: 'right', fontFamily: mono, fontWeight: 700, color: '#059669', borderTop: '2px solid #e2e8f0' }}>$746.87</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Note: Internet used exclusively for business can be deducted at 100%, not just the business-use percentage. If you use the internet for both personal and business purposes, you can only deduct the business portion.
+      <p style={p}>
+        Three things stand out. First, Maya is in the 12% bracket, not 22%, once the half SE tax, standard deduction, and QBI deduction come off. Guides that multiply the deduction by 22% overstate her income tax savings. Second, the bigger saving is self-employment tax: $457.80 of the $746.87. That is why each deduction dollar is worth about 23 cents to her, almost double her income tax bracket. Third, picking the simplified method by habit would cost her $573.98 a year in federal tax.
+      </p>
+      <p style={p}>
+        Internet and phone are not part of the home office calculation. The business share of those bills is a separate business expense on Schedule C, so Maya can deduct her work share of internet on top of the $3,240.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Homeowners can also deduct a portion of <strong>mortgage interest</strong>, <strong>property taxes</strong>, and <strong>home depreciation</strong>. Depreciation is powerful but requires recapture when you sell the home, so tracking it carefully (or hiring a tax professional) is important.
+      {/* Section 7: State */}
+      <h2 style={h2}>Does the home office deduction lower state taxes too?</h2>
+      <p style={p}>
+        For freelancers, usually yes. Most states with an income tax start from federal adjusted gross income, so the deduction flows through. Maya&rsquo;s regular-method deduction lowers her AGI by $3,011.10 (the $3,240 deduction minus the smaller half SE tax deduction). Here is what that is worth in state tax if she lived elsewhere, using this site&rsquo;s state tables:
       </p>
-
-      {/* Section 6: Comparison */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Simplified vs. Regular Method: Which Is Better?
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        It depends on your housing costs and office size. In the example above, the Regular Method yielded <strong>$3,945 vs. $1,000</strong> with the Simplified Method — nearly four times more. But the Regular Method requires more record-keeping.
-      </p>
-
       <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9375rem', border: '1px solid #e2e8f0' }}>
           <thead>
             <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}></th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'center', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Simplified</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'center', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Regular</th>
+              <th style={{ ...th, textAlign: 'left' }}>State</th>
+              <th style={{ ...th, textAlign: 'right' }}>State tax saved (regular)</th>
+              <th style={{ ...th, textAlign: 'right' }}>State tax saved (simplified)</th>
             </tr>
           </thead>
           <tbody>
             {[
-              ['Max deduction', '$1,500', 'Unlimited (based on actual costs)'],
-              ['Record-keeping required', 'Office sq ft only', 'All home expense receipts'],
-              ['Depreciation', 'None', 'Yes (recaptured at sale)'],
-              ['Carryover if income is zero', 'No', 'Yes'],
-              ['Good for renters in high-cost areas', 'Rarely', 'Yes — much larger deduction'],
-              ['Good for small offices', 'Often', 'Depends on housing costs'],
-            ].map(([label, simplified, regular], i) => (
-              <tr key={label} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>{label}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'center', color: '#475569' }}>{simplified}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'center', color: '#475569' }}>{regular}</td>
+              ['California', '/california', '$240.88', '$55.76'],
+              ['New York', '/new-york', '$176.15', '$40.77'],
+              ['Georgia', '/georgia', '$156.27', '$36.17'],
+              ['Illinois', '/illinois', '$149.05', '$34.50'],
+              ['Colorado', '/colorado', '$132.49', '$30.67'],
+            ].map(([name, href, reg, simp], i) => (
+              <tr key={name} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                <td style={td}>
+                  <a href={href} style={link}>{name}</a>
+                </td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono, color: '#059669' }}>{reg}</td>
+                <td style={{ ...td, textAlign: 'right', fontFamily: mono }}>{simp}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The IRS lets you switch between methods from year to year — you are not locked in. Most tax software will calculate both and suggest the higher one.
+      <p style={{ fontSize: '0.875rem', color: '#94a3b8', marginTop: '-1rem', marginBottom: '1.5rem' }}>
+        Assumes the state starts from federal AGI and uses the single standard deduction in this site&rsquo;s state tables. Local taxes such as New York City are not included.
+      </p>
+      <p style={p}>
+        There is also a twist for employees. Some states never adopted the federal ban. California&rsquo;s{' '}
+        <a href="https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html" {...ext} style={link}>2025 Schedule CA (540) instructions</a>{' '}
+        say California does not conform to the federal suspension of miscellaneous deductions, so unreimbursed employee expenses above 2% of federal AGI can still be itemized on the state return. New York&rsquo;s{' '}
+        <a href="https://www.tax.ny.gov/forms/current-forms/it/it196i.htm" {...ext} style={link}>2025 Form IT-196 instructions</a>{' '}
+        also keep a worksheet for unreimbursed employee business expenses. If you are a remote employee in one of these states and you itemize there, check whether your qualifying home office costs count. These are the latest posted instructions, so confirm the 2026 versions when they come out.
       </p>
 
-      {/* Section 7: Worked Example */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Worked Example: Freelance Designer in Austin, Texas
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Let&rsquo;s put this all together with a real scenario. Maya is a{' '}
-        <a href="/blog/self-employment-tax-freelancers" style={{ color: '#2563eb', textDecoration: 'underline' }}>freelance graphic designer</a>{' '}
-        living in{' '}
-        <a href="/texas" style={{ color: '#2563eb', textDecoration: 'underline' }}>Austin, Texas</a>. She earns $75,000 in freelance income and rents a 1,200 sq ft apartment for $2,000/month. She uses a 150 sq ft spare bedroom exclusively as her office.
-      </p>
-
-      <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
-          <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Item</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Simplified</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'right', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Regular</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ['Gross self-employment income', '$75,000', '$75,000'],
-              ['Home office sq ft', '150 sq ft', '150 sq ft'],
-              ['Business-use %', '—', '12.5% (150÷1,200)'],
-              ['Annual rent deduction', '—', '$3,000 (12.5% × $24,000)'],
-              ['Utilities deduction', '—', '$240 (12.5% × $1,920)'],
-              ['Internet deduction', '—', '$720 (60% business use)'],
-              ['Home office deduction total', '$750', '$3,960'],
-            ].map(([label, simp, reg], i) => (
-              <tr key={label} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{label}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'right', fontFamily: "'JetBrains Mono', monospace", color: '#475569' }}>{simp}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'right', fontFamily: "'JetBrains Mono', monospace", color: '#475569' }}>{reg}</td>
-              </tr>
-            ))}
-            <tr style={{ background: '#f0fdf4' }}>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', fontWeight: 700, color: '#1e293b' }}>Federal tax savings (22% bracket)</td>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', textAlign: 'right', fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: '#059669' }}>~$165</td>
-              <td style={{ padding: '0.75rem 1rem', borderTop: '2px solid #e2e8f0', textAlign: 'right', fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: '#059669' }}>~$871</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Maya saves roughly <strong>$871 in federal income tax</strong> using the Regular Method — plus she also reduces her <strong>self-employment tax</strong> (15.3%) because the deduction lowers her net self-employment income. The total tax savings could approach <strong>$1,400+</strong> when SE tax is included.
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The Simplified Method produces only $750 in deductions — less than one-fifth of the Regular Method in this case.
-      </p>
-
-      {/* Section 8: Direct expenses */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Direct vs. Indirect Expenses: What Is the Difference?
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Under the Regular Method, expenses fall into two categories:
-      </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Direct expenses</strong> — costs that benefit <em>only</em> the home office. If you paint only your office room, or install a special light fixture just for your workspace, those costs are 100% deductible. No business-use percentage required.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Indirect expenses</strong> — costs for the whole home that also benefit the office. Rent, utilities, homeowner&rsquo;s or renter&rsquo;s insurance, and general repairs fall here. You deduct only the business-use percentage of these.
-        </li>
+      {/* Section 8: How to claim */}
+      <h2 style={h2}>How to claim it and what records to keep</h2>
+      <ul style={ul}>
+        <li style={li}><strong>Simplified method:</strong> enter the square footage on Schedule C. No extra form.</li>
+        <li style={li}><strong>Regular method:</strong> complete Form 8829 and carry the result to Schedule C.</li>
       </ul>
-
-      {/* Section 9: Homeowners */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Special Rules for Homeowners
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        If you own your home, the Regular Method allows you to deduct a portion of:
+      <p style={p}>
+        Keep a simple floor plan with the office and total square footage, a dated photo showing the room set up only for work, and your rent or mortgage statements and utility bills. Because the deduction also lowers self-employment tax, it changes your quarterly estimated payments. Our{' '}
+        <a href="/blog/self-employment-tax-freelancers" style={link}>self-employment tax guide</a> walks through those.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Mortgage interest (the portion already deductible on Schedule A is split — you deduct the business share on Schedule C instead)</li>
-        <li style={{ marginBottom: '0.5rem' }}>Property taxes</li>
-        <li style={{ marginBottom: '0.5rem' }}>Home depreciation — based on the value of the home (not land) at the time you started using it for business</li>
-      </ul>
+      {/* FAQ */}
+      <h2 style={h2}>Frequently asked questions</h2>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The depreciation deduction is real money saved now, but there is a catch: when you sell your home, the IRS <strong>recaptures</strong> the depreciation you deducted. This means that portion of the gain from the sale is taxed as ordinary income, not the preferential capital gains rate. It is worth the complexity for many people — but worth knowing about upfront.
+      <h3 style={h3}>Can I deduct my home office if I work from home for my employer full time?</h3>
+      <p style={p}>
+        Not on your federal return. The deduction for unreimbursed employee expenses is permanently gone, except for reservists, qualified performing artists, fee-basis officials, and impairment-related costs. Your best options are an accountable-plan reimbursement from your employer or, in states like California, an itemized deduction on the state return.
       </p>
 
-      {/* Section 10: How to claim */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        How to Claim the Home Office Deduction
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Self-employed filers claim the home office deduction on their federal tax return. Here is how:
+      <h3 style={h3}>What is the maximum home office deduction with the simplified method?</h3>
+      <p style={p}>
+        $1,500. The rate is $5 per square foot and the area is capped at 300 square feet. The regular method has no fixed cap, but it is limited by your business income, with any excess carried forward.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Simplified Method:</strong> Enter your home office square footage on <strong>Schedule C, Line 30</strong>. No additional form needed.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Regular Method:</strong> Complete <strong>Form 8829 (Expenses for Business Use of Your Home)</strong> and carry the result to Schedule C, Line 30.
-        </li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Most tax software — TurboTax, TaxAct, FreeTaxUSA — will walk you through this process step by step and calculate both methods automatically.
+      <h3 style={h3}>Can I claim a home office if I have a W-2 job and a side business?</h3>
+      <p style={p}>
+        Yes, for the side business, as long as the space is used regularly and only for that business and it is the main place you run it. The deduction offsets your side business income and its self-employment tax. It is limited to what the side business earns, so it cannot create a loss that shelters your W-2 wages.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Keep records to support your deduction. The IRS may ask for:
+      <h3 style={h3}>Is a work-from-home stipend taxed?</h3>
+      <p style={p}>
+        A flat stipend paid without receipts is taxable wages. In our table, a $1,200 stipend at $75,000 leaves you between $732.60 and $844.20 depending on your state. A reimbursement under an accountable plan, where you document costs and return any excess, is tax-free.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>A floor plan or sketch of your home showing the office area and total square footage</li>
-        <li style={{ marginBottom: '0.5rem' }}>Rent or mortgage statements</li>
-        <li style={{ marginBottom: '0.5rem' }}>Utility bills</li>
-        <li style={{ marginBottom: '0.5rem' }}>Photos of the office space (showing it is dedicated solely to work)</li>
-      </ul>
-
-      {/* Section 11: State taxes */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Does the Home Office Deduction Work for State Taxes Too?
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Most states that have income taxes follow federal rules for self-employed home office deductions. So if you claim it federally, you generally get the same deduction at the state level — which adds to your total savings.
+      <h3 style={h3}>Does the home office deduction trigger an audit?</h3>
+      <p style={p}>
+        The IRS does not publish audit triggers. The real risk is claiming a space that fails the exclusive-use test or claiming it with no business income. Keep the floor plan, photos, and bills, and you can back up the deduction if asked.
       </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        For example, a freelancer in{' '}
-        <a href="/new-york" style={{ color: '#2563eb', textDecoration: 'underline' }}>New York</a>{' '}
-        with a $3,960 home office deduction would save an additional <strong>~$254</strong> in New York state income tax (at New York&rsquo;s ~6.41% rate for that income level) on top of federal savings. In{' '}
-        <a href="/california" style={{ color: '#2563eb', textDecoration: 'underline' }}>California</a>,{' '}
-        the savings would be even greater given its higher tax rates.
-      </p>
-
-      {/* Key Takeaways */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Key Takeaways
-      </h2>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>W-2 employees cannot claim the home office deduction</strong> in 2026, even if they work from home full-time. This rule has been in effect since 2018.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Self-employed workers and freelancers can</strong> — as long as the space is used exclusively and regularly for business.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          The <strong>Simplified Method</strong> ($5/sq ft, max $1,500) is easy but often leaves money on the table.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          The <strong>Regular Method</strong> tracks actual home costs and is usually worth it for anyone in a high-rent area or with a larger office space.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          The deduction reduces both income tax and self-employment tax — which makes it worth more than it first appears.
-        </li>
-      </ul>
 
       {/* CTA */}
       <div
@@ -538,17 +490,17 @@ export default function HomeOfficeDeduction2026() {
         }}
       >
         <p style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.75rem' }}>
-          See Your Take-Home Pay as a Freelancer
+          See What Your Paycheck Really Looks Like
         </p>
         <p style={{ fontSize: '0.9375rem', color: '#475569', marginBottom: '1rem', lineHeight: 1.6 }}>
-          Use our free calculator to see your estimated take-home pay after federal and state taxes, including self-employment tax.
+          Weighing a stipend, a raise, or a move? Run your salary through our free calculator for federal, state, and FICA taxes in all 50 states.
         </p>
         <a
           href="/"
           style={{
             display: 'inline-block',
             padding: '0.75rem 1.5rem',
-            background: '#0f766e',
+            background: '#059669',
             color: '#ffffff',
             borderRadius: '8px',
             fontWeight: 600,
@@ -566,19 +518,37 @@ export default function HomeOfficeDeduction2026() {
       </h3>
       <ul style={{ fontSize: '0.875rem', lineHeight: 1.75, color: '#475569', paddingLeft: '1.5rem', marginBottom: '2rem' }}>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/publications/p587" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS Publication 587 — Business Use of Your Home</a>
+          <a href="https://www.irs.gov/publications/p587" {...ext} style={{ color: '#2563eb' }}>IRS Publication 587 (2025), Business Use of Your Home</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/forms-pubs/about-form-8829" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS — About Form 8829 (Expenses for Business Use of Your Home)</a>
+          <a href="https://www.irs.gov/publications/p529" {...ext} style={{ color: '#2563eb' }}>IRS Publication 529 (12/2026), Miscellaneous Deductions</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/taxtopics/tc509" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS Topic 509 — Business Use of Home</a>
+          <a href="https://www.irs.gov/newsroom/understanding-the-working-families-tax-cuts-individual-tax-provisions-youtube-video-text-script" {...ext} style={{ color: '#2563eb' }}>IRS, Understanding the Working Families Tax Cuts: Individual Tax Provisions (transcript)</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://taxfoundation.org/taxedu/tax-basics/home-office-deduction/" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>Tax Foundation — Home Office Deduction Explainer</a>
+          <a href="https://www.irs.gov/publications/p15" {...ext} style={{ color: '#2563eb' }}>IRS Publication 15, Employer&rsquo;s Tax Guide, section 5: accountable and nonaccountable plans</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/businesses/small-businesses-self-employed/home-office-deduction" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS — Home Office Deduction (Small Business / Self-Employed)</a>
+          <a href="https://www.irs.gov/forms-pubs/about-form-8829" {...ext} style={{ color: '#2563eb' }}>IRS, About Form 8829, Expenses for Business Use of Your Home</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/taxtopics/tc554" {...ext} style={{ color: '#2563eb' }}>IRS Topic 554, Self-Employment Tax (92.35% base)</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" {...ext} style={{ color: '#2563eb' }}>IRS, Self-Employment Tax (Social Security and Medicare Taxes)</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" {...ext} style={{ color: '#2563eb' }}>IRS, Qualified Business Income Deduction</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" {...ext} style={{ color: '#2563eb' }}>IRS Rev. Proc. 2025-32, 2026 tax brackets and standard deduction</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html" {...ext} style={{ color: '#2563eb' }}>California FTB, 2025 Instructions for Schedule CA (540)</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.tax.ny.gov/forms/current-forms/it/it196i.htm" {...ext} style={{ color: '#2563eb' }}>New York State, 2025 Instructions for Form IT-196, Itemized Deductions</a>
         </li>
       </ul>
 
