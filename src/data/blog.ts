@@ -1218,6 +1218,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#d97706',
     heroIcon: '$',
   },
+  {
+    title: 'Software Engineer Take-Home Pay by State: 2026 Salary After Taxes',
+    slug: 'software-engineer-take-home-pay-by-state',
+    publishDate: '2026-12-21',
+    excerpt: 'The median software developer earns $135,980 and keeps $104,208.33 in a no-tax state in 2026, or $4,008.01 every two weeks. See all 50 states at local median pay, why RSU vests are under-withheld, and what maxing a 401(k) really costs.',
+    keywords: 'software engineer take home pay, software engineer salary after taxes, software developer take home pay by state, how much do software engineers make after taxes, software engineer biweekly paycheck, RSU withholding 22%, washington vs california software engineer salary',
+    readingTime: '11 min read',
+    heroColor: '#7c3aed',
+    heroIcon: '<',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
