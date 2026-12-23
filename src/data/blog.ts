@@ -1228,6 +1228,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#7c3aed',
     heroIcon: '<',
   },
+  {
+    title: 'How Much House Can I Afford on My Salary? 2026 Take-Home Pay Math',
+    slug: 'how-much-house-can-i-afford-on-my-salary',
+    publishDate: '2026-12-23',
+    excerpt: 'On a $75,000 salary the 28% rule allows a $1,750 house payment, about a $263,000 home at 7.15%. That payment is 34.1% of 2026 take-home pay in Texas and 37.8% in Oregon. See every salary band and all 50 states.',
+    keywords: 'how much house can I afford on my salary, how much house can I afford based on take home pay, 28/36 rule take home pay, how much house can I afford making 75k, how much house can I afford with 100k salary, mortgage percentage of take home pay, house affordability by state',
+    readingTime: '11 min read',
+    heroColor: '#059669',
+    heroIcon: 'H',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
