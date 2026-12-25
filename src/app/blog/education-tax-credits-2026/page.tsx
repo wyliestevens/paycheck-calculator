@@ -5,19 +5,59 @@ import ArticleMeta from '@/components/ArticleMeta'
 export const metadata: Metadata = {
   title: { absolute: 'Education Tax Credits 2026: American Opportunity vs Lifetime Learning' },
   description:
-    'The American Opportunity Credit saves up to $2,500 per student. The Lifetime Learning Credit saves up to $2,000. Here\'s exactly who qualifies and how to claim both in 2026.',
+    'The American Opportunity Credit is worth up to $2,500 per student and the Lifetime Learning Credit up to $2,000. See what each is worth at your salary in 2026.',
   alternates: { canonical: '/blog/education-tax-credits-2026' },
   keywords:
-    'education tax credits 2026, American Opportunity Credit, Lifetime Learning Credit, college tax credit 2026, tuition tax credit, Form 8863, education tax deduction',
+    'education tax credits 2026, American Opportunity Credit, Lifetime Learning Credit, AOTC vs LLC, college tax credit 2026, Form 8863, W-4 education credit, tuition tax credit',
   openGraph: {
     type: 'article',
     url: '/blog/education-tax-credits-2026',
     images: [{ url: '/og/blog/education-tax-credits-2026', width: 1200, height: 630 }],
     title: 'Education Tax Credits 2026: American Opportunity vs Lifetime Learning',
     description:
-      'Save up to $2,500 per year with the American Opportunity Credit or $2,000 with the Lifetime Learning Credit. Here\'s who qualifies and how to claim.',
+      'Up to $2,500 per student with the American Opportunity Credit or $2,000 per return with the Lifetime Learning Credit. What each is worth at your salary.',
   },
 }
+
+const p = { fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' } as const
+const h2 = { fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' } as const
+const h3 = { fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.5rem', marginBottom: '0.5rem' } as const
+const ul = { fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' } as const
+const li = { marginBottom: '0.75rem' } as const
+const link = { color: '#2563eb', textDecoration: 'underline' } as const
+const ext = { target: '_blank', rel: 'noopener noreferrer' } as const
+const table = { width: '100%', borderCollapse: 'collapse', fontSize: '0.9375rem', border: '1px solid #e2e8f0' } as const
+const th = { padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' } as const
+const td = { padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' } as const
+const mono = "'JetBrains Mono', monospace"
+const tdMono = { ...td, fontFamily: mono } as const
+const calcBox = {
+  background: '#f8fafc',
+  border: '1px solid #e2e8f0',
+  borderRadius: '8px',
+  padding: '1rem 1.25rem',
+  marginBottom: '1.5rem',
+  fontFamily: mono,
+  fontSize: '0.875rem',
+  color: '#1e293b',
+  lineHeight: 1.8,
+  overflowX: 'auto',
+  whiteSpace: 'pre',
+} as const
+
+// Computed with this site's calculator: single filer, standard deduction, Texas (no state tax),
+// MAGI equal to salary. Credit values apply the IRS phase-out and the nonrefundable limit.
+const salaryRows: [string, string, string, string, string][] = [
+  ['$20,000', '$390', '$1,390', '$390', '$15.00'],
+  ['$25,000', '$890', '$1,890', '$890', '$34.23'],
+  ['$30,000', '$1,420', '$2,420', '$1,420', '$54.62'],
+  ['$40,000', '$2,620', '$2,500', '$2,000', '$96.15'],
+  ['$60,000', '$5,020', '$2,500', '$2,000', '$96.15'],
+  ['$80,000', '$8,770', '$2,500', '$2,000', '$96.15'],
+  ['$85,000', '$9,870', '$1,250', '$1,000', '$48.08'],
+  ['$88,000', '$10,530', '$500', '$400', '$19.23'],
+  ['$90,000', '$10,970', '$0', '$0', '$0.00'],
+]
 
 export default function EducationTaxCredits2026() {
   return (
@@ -27,6 +67,7 @@ export default function EducationTaxCredits2026() {
         <span className="sep">/</span>
         <a href="/blog">Guides</a>
       </nav>
+
       {/* Hero SVG */}
       <div style={{ marginBottom: '2rem' }}>
         <svg
@@ -34,30 +75,30 @@ export default function EducationTaxCredits2026() {
           xmlns="http://www.w3.org/2000/svg"
           style={{ width: '100%', height: 'auto', borderRadius: '12px' }}
           role="img"
-          aria-label="Education tax credits illustration showing a diploma and dollar savings"
+          aria-label="A graduation cap beside a pay stub showing the American Opportunity Credit adding about $96 to each biweekly paycheck"
         >
-          <rect width="600" height="200" rx="12" fill="#0369a1" />
-          <rect x="20" y="20" width="560" height="160" rx="8" fill="rgba(255,255,255,0.08)" />
-          {/* Book icon left */}
-          <rect x="35" y="55" width="56" height="70" rx="4" fill="rgba(255,255,255,0.25)" />
-          <rect x="41" y="61" width="44" height="58" rx="2" fill="rgba(255,255,255,0.15)" />
-          <line x1="63" y1="61" x2="63" y2="119" stroke="rgba(255,255,255,0.4)" strokeWidth="2" />
-          <rect x="44" y="70" width="16" height="3" rx="1" fill="rgba(255,255,255,0.6)" />
-          <rect x="44" y="78" width="16" height="3" rx="1" fill="rgba(255,255,255,0.6)" />
-          <rect x="44" y="86" width="16" height="3" rx="1" fill="rgba(255,255,255,0.6)" />
-          {/* Graduation cap center-left */}
-          <polygon points="170,72 220,88 170,104 120,88" fill="rgba(255,255,255,0.3)" />
-          <rect x="213" y="88" width="6" height="28" rx="2" fill="rgba(255,255,255,0.4)" />
-          <circle cx="219" cy="116" r="5" fill="rgba(255,255,255,0.4)" />
-          <rect x="155" y="97" width="30" height="22" rx="2" fill="rgba(255,255,255,0.2)" />
+          <rect width="600" height="200" rx="12" fill="#0891b2" />
+          <circle cx="540" cy="30" r="70" fill="rgba(255,255,255,0.06)" />
+          <circle cx="60" cy="190" r="60" fill="rgba(255,255,255,0.06)" />
+          {/* Graduation cap */}
+          <polygon points="120,60 190,85 120,110 50,85" fill="rgba(255,255,255,0.9)" />
+          <path d="M80 97 L80 125 Q120 145 160 125 L160 97 L120 110 Z" fill="rgba(255,255,255,0.55)" />
+          <line x1="190" y1="85" x2="190" y2="125" stroke="#ffffff" strokeWidth="3" />
+          <circle cx="190" cy="129" r="6" fill="#ffffff" />
+          <text x="120" y="170" textAnchor="middle" fontSize="14" fontWeight="700" fill="#ffffff" fontFamily="sans-serif">AOC $2,500 · LLC $2,000</text>
           {/* Arrow */}
-          <line x1="260" y1="100" x2="310" y2="100" stroke="rgba(255,255,255,0.5)" strokeWidth="3" />
-          <polygon points="310,92 326,100 310,108" fill="rgba(255,255,255,0.5)" />
-          {/* Savings box */}
-          <rect x="336" y="55" width="220" height="90" rx="8" fill="rgba(255,255,255,0.15)" />
-          <text x="446" y="84" textAnchor="middle" fontSize="13" fontWeight="600" fill="rgba(255,255,255,0.9)" fontFamily="sans-serif">American Opportunity</text>
-          <text x="446" y="102" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ffffff" fontFamily="monospace">$2,500</text>
-          <text x="446" y="122" textAnchor="middle" fontSize="12" fill="rgba(255,255,255,0.7)" fontFamily="sans-serif">credit per student/year</text>
+          <line x1="225" y1="100" x2="285" y2="100" stroke="rgba(255,255,255,0.7)" strokeWidth="3" />
+          <polygon points="285,92 301,100 285,108" fill="rgba(255,255,255,0.7)" />
+          {/* Pay stub */}
+          <rect x="320" y="35" width="240" height="130" rx="10" fill="#ffffff" />
+          <text x="340" y="62" fontSize="13" fontWeight="700" fill="#0f172a" fontFamily="sans-serif">Biweekly pay stub</text>
+          <line x1="340" y1="72" x2="540" y2="72" stroke="#e2e8f0" strokeWidth="2" />
+          <text x="340" y="94" fontSize="12" fill="#475569" fontFamily="monospace">Fed withholding</text>
+          <text x="540" y="94" textAnchor="end" fontSize="12" fill="#475569" fontFamily="monospace">$100.77</text>
+          <text x="340" y="116" fontSize="12" fill="#475569" fontFamily="monospace">W-4 Step 3 credit</text>
+          <text x="540" y="116" textAnchor="end" fontSize="12" fill="#059669" fontFamily="monospace">-$96.15</text>
+          <line x1="340" y1="128" x2="540" y2="128" stroke="#e2e8f0" strokeWidth="2" />
+          <text x="340" y="150" fontSize="13" fontWeight="700" fill="#0891b2" fontFamily="sans-serif">Net pay up $96 a check</text>
         </svg>
       </div>
 
@@ -75,422 +116,339 @@ export default function EducationTaxCredits2026() {
 
       <ArticleMeta slug="education-tax-credits-2026" />
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        College is expensive. The average student pays over $28,000 per year in tuition, fees, and room and board at a four-year public university.{' '}
-        <a href="https://nces.ed.gov/fastfacts/display.asp?id=76" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          (National Center for Education Statistics)
-        </a>{' '}
-        The good news: the federal government offers two valuable tax credits &mdash; the <strong>American Opportunity Credit (AOC)</strong> and the <strong>Lifetime Learning Credit (LLC)</strong> &mdash; that can put thousands of dollars back in your pocket every year.
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Unlike deductions, which reduce the income that gets taxed, <strong>tax credits reduce your tax bill dollar for dollar</strong>. A $2,500 credit saves you exactly $2,500. Here is a complete guide to both credits for 2026, including who qualifies, how much you can save, and how to claim them.
-      </p>
-
-      {/* Section 1 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        What Are Qualified Education Expenses?
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Both credits only cover <strong>qualified education expenses</strong>. Not every college cost qualifies. Here is what counts and what does not:
-      </p>
-
-      <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
-          <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Expense</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'center', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Qualifies?</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ['Tuition', '✓ Yes'],
-              ['Required enrollment fees', '✓ Yes'],
-              ['Required course books and supplies (AOC only)', '✓ Yes (AOC) / No (LLC)'],
-              ['Room and board', '✗ No'],
-              ['Transportation to campus', '✗ No'],
-              ['Health insurance fees', '✗ No'],
-              ['Optional sports or activity fees', '✗ No'],
-              ['Personal expenses', '✗ No'],
-            ].map(([expense, qualifies], i) => (
-              <tr key={expense} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{expense}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', textAlign: 'center', color: qualifies.startsWith('✓') ? '#059669' : '#dc2626', fontWeight: 600 }}>{qualifies}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {/* In short */}
+      <div
+        style={{
+          background: '#ecfeff',
+          border: '1px solid #a5f3fc',
+          borderRadius: '12px',
+          padding: '1.25rem 1.5rem',
+          marginBottom: '2rem',
+        }}
+      >
+        <p style={{ fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#0891b2', marginBottom: '0.5rem' }}>
+          In short
+        </p>
+        <p style={{ fontSize: '1.0625rem', lineHeight: 1.7, color: '#1e293b', margin: 0 }}>
+          The American Opportunity Credit is worth up to <strong>$2,500 per student</strong> for the first four years of college, and up to $1,000 of it is refundable. The Lifetime Learning Credit is worth up to <strong>$2,000 per return</strong> for any course, but none of it is refundable. Both shrink between $80,000 and $90,000 of income for single filers. In our calculator, a single worker earning $40,000 gets the full $2,500, which is about <strong>$96 more per biweekly paycheck</strong> if they claim it on Form W-4.
+        </p>
       </div>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Important: you can only claim expenses that were <strong>paid out of pocket</strong> or with student loans. You cannot claim expenses paid with tax-free scholarships, Pell Grants, or 529 plan distributions.{' '}
-        <a href="https://www.irs.gov/publications/p970" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          (IRS Publication 970 &mdash; Tax Benefits for Education)
-        </a>
+      <p style={p}>
+        A tax credit cuts your tax bill dollar for dollar. A $2,500 credit saves you $2,500, while a $2,500 deduction saves only your tax rate times $2,500. That is why the two federal education credits are worth more than almost any other college tax break. (Our guide to{' '}
+        <a href="/blog/tax-credits-vs-tax-deductions" style={link}>tax credits vs. tax deductions</a> explains the difference in detail.)
+      </p>
+      <p style={p}>
+        Most guides stop at the headline amounts. This one goes further. It shows how much of each credit you can actually use at your salary, why low earners get far more from one credit than the other, how to get the money in your paychecks instead of waiting for a refund, and one 401(k) move that can restore a credit you are about to lose. The salary figures come from this site&rsquo;s own calculator for a single filer taking the 2026 standard deduction of $16,100.
       </p>
 
-      {/* Section 2 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        The American Opportunity Credit (AOC)
-      </h2>
+      <h2 style={h2}>What is the difference between the American Opportunity and Lifetime Learning credits?</h2>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The <strong>American Opportunity Credit</strong> is the bigger of the two credits &mdash; and the better deal for most college students. It gives you up to <strong>$2,500 per eligible student, per year</strong>, for the first four years of college.
-      </p>
-
-      <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.75rem', marginBottom: '0.5rem' }}>
-        How the AOC Is Calculated
-      </h3>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        The credit equals:
-      </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>100% of the first $2,000 in qualified expenses</li>
-        <li style={{ marginBottom: '0.5rem' }}>25% of the next $2,000 in qualified expenses</li>
-        <li style={{ marginBottom: '0.5rem' }}>Maximum credit: <strong>$2,500 per student per year</strong></li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        So to get the full $2,500, a student needs at least $4,000 in qualified out-of-pocket expenses. That threshold is easy to hit at most colleges &mdash; many students pay far more than $4,000 in tuition alone.
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Here is something especially helpful about the AOC: <strong>40% of the credit is refundable</strong>. That means even if you owe zero federal income tax, you can still get up to <strong>$1,000 back as a refund</strong>. This makes the AOC one of the best credits available to lower-income students.
-      </p>
-
-      <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.75rem', marginBottom: '0.5rem' }}>
-        Who Qualifies for the AOC
-      </h3>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        To claim the American Opportunity Credit, all of these must be true:
-      </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>The student is working toward a <strong>degree or recognized credential</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>The student is <strong>enrolled at least half-time</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>The student has <strong>not yet completed four years of higher education</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>The student has <strong>no felony drug conviction</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>The student has not claimed the AOC for four prior years</li>
-      </ul>
-
-      <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.75rem', marginBottom: '0.5rem' }}>
-        AOC Income Limits
-      </h3>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The AOC phases out based on your <strong>Modified Adjusted Gross Income (MAGI)</strong>:
+      <p style={p}>
+        Both credits cover tuition and required fees at an eligible college, university, or vocational school. After that, they split. The{' '}
+        <a href="https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-and-llc" {...ext} style={link}>IRS education credits page</a> lists the rules below.
       </p>
 
       <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
+        <table style={table}>
           <thead>
             <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Filing Status</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Full Credit</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Partial Credit</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>No Credit</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              ['Single / Head of Household', 'Under $80,000', '$80,000 – $90,000', 'Over $90,000'],
-              ['Married Filing Jointly', 'Under $160,000', '$160,000 – $180,000', 'Over $180,000'],
-            ].map(([status, full, partial, none], i) => (
-              <tr key={status} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{status}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#059669', fontFamily: "'JetBrains Mono', monospace" }}>{full}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#d97706', fontFamily: "'JetBrains Mono', monospace" }}>{partial}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#dc2626', fontFamily: "'JetBrains Mono', monospace" }}>{none}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Note: Married Filing Separately taxpayers <strong>cannot</strong> claim the AOC.
-      </p>
-
-      {/* Section 3 */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        The Lifetime Learning Credit (LLC)
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The <strong>Lifetime Learning Credit</strong> is more flexible than the AOC but worth less money. It is worth up to <strong>$2,000 per tax return per year</strong> &mdash; regardless of how many students are in your household.
-      </p>
-
-      <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.75rem', marginBottom: '0.5rem' }}>
-        How the LLC Is Calculated
-      </h3>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The Lifetime Learning Credit equals <strong>20% of the first $10,000</strong> in qualified tuition and fees &mdash; for a maximum credit of $2,000. Unlike the AOC, it does not cover books and supplies unless they are required to enroll (not just required for a course).
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The LLC is also <strong>non-refundable</strong>. That means it can reduce your tax bill to zero, but you will not receive any of it as a refund if it exceeds your tax liability. If you owe $1,500 in federal taxes and your LLC credit is $2,000, your bill goes to zero &mdash; but you do not get a check for the extra $500.
-      </p>
-
-      <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginTop: '1.75rem', marginBottom: '0.5rem' }}>
-        Who Qualifies for the LLC
-      </h3>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        The Lifetime Learning Credit has much looser rules than the AOC:
-      </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Available for <strong>any year of post-secondary education</strong> &mdash; not just the first four</li>
-        <li style={{ marginBottom: '0.5rem' }}>Covers <strong>graduate school</strong> and professional degree programs</li>
-        <li style={{ marginBottom: '0.5rem' }}>Available for <strong>part-time students</strong> (even one course counts)</li>
-        <li style={{ marginBottom: '0.5rem' }}>Available for <strong>job-related courses</strong> &mdash; you do not need to be working toward a degree</li>
-        <li style={{ marginBottom: '0.5rem' }}>No limit on how many years you can claim it</li>
-        <li style={{ marginBottom: '0.5rem' }}>No felony drug conviction restriction</li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        The LLC income phase-out is the same as the AOC: starts at $80,000 for single filers ($160,000 for married filing jointly) and phases out completely at $90,000 ($180,000 MFJ). Married filing separately taxpayers also cannot claim the LLC.
-      </p>
-
-      {/* Section 4 - Comparison */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        AOC vs. LLC: Side-by-Side Comparison
-      </h2>
-
-      <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-        <table
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '0.9375rem',
-            border: '1px solid #e2e8f0',
-          }}
-        >
-          <thead>
-            <tr style={{ background: '#f8fafc' }}>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>Feature</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#0369a1' }}>American Opportunity</th>
-              <th style={{ padding: '0.75rem 1rem', textAlign: 'left', borderBottom: '2px solid #e2e8f0', fontWeight: 600, color: '#059669' }}>Lifetime Learning</th>
+              <th style={th}>Feature</th>
+              <th style={{ ...th, color: '#0891b2' }}>American Opportunity (AOC)</th>
+              <th style={{ ...th, color: '#059669' }}>Lifetime Learning (LLC)</th>
             </tr>
           </thead>
           <tbody>
             {[
               ['Maximum credit', '$2,500 per student', '$2,000 per return'],
-              ['Refundable?', '40% (up to $1,000)', 'No'],
-              ['Years available', 'First 4 years only', 'Unlimited'],
-              ['Enrollment requirement', 'At least half-time', 'Any enrollment'],
-              ['Covers books?', 'Yes (if required)', 'No (generally)'],
-              ['Graduate school?', 'No', 'Yes'],
-              ['Job-skill courses?', 'No (need a credential)', 'Yes'],
-              ['Drug conviction?', 'Disqualified', 'No restriction'],
-              ['Income limit (single)', '$80,000 – $90,000', '$80,000 – $90,000'],
-              ['Income limit (MFJ)', '$160,000 – $180,000', '$160,000 – $180,000'],
+              ['Formula', '100% of first $2,000 + 25% of next $2,000', '20% of first $10,000'],
+              ['Refundable?', '40%, so up to $1,000', 'No'],
+              ['Years allowed', 'First 4 years of college, 4 claims max', 'Unlimited'],
+              ['Enrollment', 'At least half-time, degree or credential', 'One course is enough'],
+              ['Books and supplies', 'Yes, if needed for the course', 'Only if paid to the school as a condition of enrollment'],
+              ['Grad school or job-skill classes', 'No', 'Yes'],
+              ['Felony drug conviction', 'Disqualifies the student', 'No effect'],
+              ['Phase-out (single, HoH)', '$80,000 to $90,000 MAGI', '$80,000 to $90,000 MAGI'],
+              ['Phase-out (married joint)', '$160,000 to $180,000 MAGI', '$160,000 to $180,000 MAGI'],
             ].map(([feature, aoc, llc], i) => (
               <tr key={feature} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#1e293b', fontWeight: 500 }}>{feature}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{aoc}</td>
-                <td style={{ padding: '0.625rem 1rem', borderBottom: '1px solid #e2e8f0', color: '#475569' }}>{llc}</td>
+                <td style={{ ...td, color: '#1e293b', fontWeight: 500 }}>{feature}</td>
+                <td style={td}>{aoc}</td>
+                <td style={td}>{llc}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        <strong>Rule of thumb:</strong> If you are in your first four years of college working toward a degree, the AOC is almost always better. If you are in graduate school, taking job-skill courses, or a part-time student, use the Lifetime Learning Credit. You cannot claim <em>both</em> credits for the same student in the same year.
+      <p style={p}>
+        The phase-out ranges come from{' '}
+        <a href="https://www.irs.gov/publications/p970" {...ext} style={link}>IRS Publication 970</a> and are set by law, not adjusted for inflation, so they are the same for 2026. Married couples filing separately cannot claim either credit. You also cannot claim the AOC and the LLC for the same student in the same year, though you can claim the AOC for one child and the LLC for another on the same return.
       </p>
 
-      {/* Section 5 - Worked Example */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Worked Example: Junior Year at a State University
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1rem' }}>
-        Meet Jasmine. She is a 20-year-old junior at a state university. Her parents pay her tuition because she is claimed as a dependent on their return. Here is her situation:
+      <h3 style={h3}>New for 2026: a Social Security number is required</h3>
+      <p style={p}>
+        Starting with 2026 returns, the{' '}
+        <a href="https://www.irs.gov/tax-professionals/eitc-central/new-social-security-number-requirements-for-education-tax-credits" {...ext} style={link}>IRS now requires</a> that you (or your spouse, on a joint return) and the student, if the student is your dependent, have a Social Security number valid for work, issued before the due date of the return including extensions. People who claimed these credits with an ITIN in the past no longer qualify unless they meet the new rule. For the AOC, you also need the school&rsquo;s EIN on Form 8863, which is printed on the student&rsquo;s Form 1098-T.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Annual tuition and required fees: <strong>$12,000</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>Pell Grant received: <strong>$3,000</strong> (tax-free, reduces qualified expenses)</li>
-        <li style={{ marginBottom: '0.5rem' }}>Required textbooks: <strong>$600</strong></li>
-        <li style={{ marginBottom: '0.5rem' }}>Parents' MAGI: <strong>$74,000</strong> (below the phase-out)</li>
-      </ul>
+      <h2 style={h2}>What counts as a qualified education expense?</h2>
 
-      <div
-        style={{
-          background: '#f0f9ff',
-          border: '1px solid #bae6fd',
-          borderRadius: '12px',
-          padding: '1.5rem',
-          marginBottom: '1.5rem',
-        }}
-      >
-        <p style={{ fontWeight: 600, color: '#0369a1', marginBottom: '0.75rem', fontSize: '1rem' }}>AOC Calculation:</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.5rem', fontFamily: "'JetBrains Mono', monospace" }}>Tuition + fees:          $12,000</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.5rem', fontFamily: "'JetBrains Mono', monospace" }}>Minus Pell Grant:       -$3,000</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.5rem', fontFamily: "'JetBrains Mono', monospace" }}>Plus required books:    +$600</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.75rem', fontFamily: "'JetBrains Mono', monospace", borderTop: '1px solid #bae6fd', paddingTop: '0.5rem' }}>Qualified expenses:      $9,600</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.5rem', fontFamily: "'JetBrains Mono', monospace" }}>100% of first $2,000:   $2,000</p>
-        <p style={{ fontSize: '0.9375rem', color: '#1e293b', marginBottom: '0.75rem', fontFamily: "'JetBrains Mono', monospace" }}>25% of next $2,000:     $500</p>
-        <p style={{ fontSize: '1rem', color: '#0369a1', fontWeight: 700, fontFamily: "'JetBrains Mono', monospace" }}>Total AOC Credit:        $2,500</p>
+      <p style={p}>
+        Only tuition, required fees, and, for the AOC, course materials count. Living costs never do. The{' '}
+        <a href="https://www.irs.gov/credits-deductions/individuals/qualified-education-expenses" {...ext} style={link}>IRS qualified expenses page</a> has the full list.
+      </p>
+
+      <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+        <table style={table}>
+          <thead>
+            <tr style={{ background: '#f8fafc' }}>
+              <th style={th}>Expense</th>
+              <th style={{ ...th, textAlign: 'center' }}>AOC</th>
+              <th style={{ ...th, textAlign: 'center' }}>LLC</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Tuition', 'Yes', 'Yes'],
+              ['Fees required to enroll or attend', 'Yes', 'Yes'],
+              ['Books, supplies, and equipment needed for a course', 'Yes', 'Only if paid to the school as a condition of enrollment'],
+              ['Room and board', 'No', 'No'],
+              ['Transportation and parking', 'No', 'No'],
+              ['Student health insurance', 'No', 'No'],
+            ].map(([expense, aoc, llc], i) => (
+              <tr key={expense} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                <td style={td}>{expense}</td>
+                <td style={{ ...td, textAlign: 'center', color: aoc === 'Yes' ? '#059669' : '#dc2626', fontWeight: 600 }}>{aoc}</td>
+                <td style={{ ...td, textAlign: 'center', color: llc === 'Yes' ? '#059669' : llc === 'No' ? '#dc2626' : '#d97706', fontWeight: 600 }}>{llc}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Jasmine&rsquo;s parents can claim the full $2,500 AOC credit because the expenses clearly exceed $4,000 after subtracting the Pell Grant, and their income is well under the phase-out threshold. This $2,500 comes directly off their federal tax bill.
+      <p style={p}>
+        You must subtract tax-free money from your expenses first. That includes tax-free scholarships, Pell grants, employer education assistance, and 529 plan withdrawals used for the same costs. Money paid with a student loan counts as paid by you, so loan-funded tuition still qualifies. If you use a 529 plan, our{' '}
+        <a href="/blog/529-plan-tax-benefits-2026" style={link}>529 plan guide</a> shows how to split expenses so you do not double-count.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        If their tax bill were only $1,800, the non-refundable portion ($1,500) would be used first, reducing their bill to zero. Then up to <strong>$1,000 of the refundable portion</strong> would come back as a refund &mdash; so they would receive $1,000 even with zero tax owed.
+      <h2 style={h2}>How much of each credit will you actually get at your salary?</h2>
+
+      <p style={p}>
+        The headline amounts assume you owe enough federal income tax to use them. Many students and early-career workers do not. The AOC handles this well, because 40% of it is paid to you even if you owe nothing. The LLC is nonrefundable, so it can only erase tax you already owe. The table shows what that means in dollars.
       </p>
 
-      {/* Section 6 - Who Claims */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Who Gets to Claim the Credit: Parent or Student?
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        This is one of the most common sources of confusion with education credits. The rule is straightforward:
+      <div style={{ overflowX: 'auto', marginBottom: '1rem' }}>
+        <table style={table}>
+          <thead>
+            <tr style={{ background: '#f8fafc' }}>
+              <th style={th}>Salary</th>
+              <th style={th}>Federal income tax before credits</th>
+              <th style={th}>AOC you get ($4,000+ expenses)</th>
+              <th style={th}>LLC you get ($10,000+ expenses)</th>
+              <th style={th}>AOC boost per biweekly check via W-4</th>
+            </tr>
+          </thead>
+          <tbody>
+            {salaryRows.map(([sal, fed, aoc, llc, per], i) => (
+              <tr key={sal} style={{ background: i % 2 === 0 ? '#ffffff' : '#f8fafc' }}>
+                <td style={{ ...tdMono, color: '#1e293b', fontWeight: 600 }}>{sal}</td>
+                <td style={tdMono}>{fed}</td>
+                <td style={{ ...tdMono, color: '#0891b2' }}>{aoc}</td>
+                <td style={{ ...tdMono, color: '#059669' }}>{llc}</td>
+                <td style={tdMono}>{per}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ fontSize: '0.875rem', lineHeight: 1.6, color: '#94a3b8', marginBottom: '1.5rem' }}>
+        Source: this site&rsquo;s paycheck calculator, single filer, 2026 standard deduction, no pre-tax deductions, modified AGI equal to salary. Federal income tax does not depend on your state, so the first three columns hold everywhere. The last column divides the part of the credit that can offset withholding by 26 pay periods.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>If the student is claimed as a dependent on their parents&rsquo; return:</strong> The parents claim the credit. This is true even if the student paid tuition with their own money or a student loan.
+      <p style={p}>Three things stand out:</p>
+      <ul style={ul}>
+        <li style={li}>
+          <strong>Low earners should pick the AOC whenever they qualify.</strong> At $20,000, the AOC is worth $1,390 ($390 of tax erased plus the $1,000 refundable part). The LLC is worth only $390, because there is only $390 of tax to erase.
         </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>If the student is NOT claimed as a dependent:</strong> The student claims the credit on their own return.
+        <li style={li}>
+          <strong>From about $31,000 up, the full AOC fits.</strong> Once your federal income tax passes $1,500 (the nonrefundable 60% of $2,500), you get every dollar. In our calculator that happens at about $30,700 of salary.
         </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Parents cannot claim the credit at all</strong> if their income exceeds the phase-out range ($90,000 single / $180,000 MFJ). In this case, the student should consider filing independently to claim the credit themselves &mdash; if their income qualifies.
+        <li style={li}>
+          <strong>The phase-out is steep.</strong> Each $1,000 of income above $80,000 costs you 10% of the credit. At $85,000 you keep half. At $90,000 you keep nothing. That cliff is where the 401(k) move later in this guide pays off.
         </li>
       </ul>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Some families with high incomes intentionally choose <em>not</em> to claim the student as a dependent specifically so the student can claim the credit independently. This strategy works best when the student has enough income to owe some federal tax (the AOC is 40% refundable either way, but the LLC requires actual tax liability).
+      <h2 style={h2}>Worked example: a $40,000 worker going back to school</h2>
+
+      <p style={p}>
+        Dana is 27, single, and earns $40,000 a year in{' '}
+        <a href="/texas" style={link}>Texas</a>. She is a junior, enrolled half-time, working toward a bachelor&rsquo;s degree. This year she pays $4,600 in tuition and required fees and $350 for required course books. She gets a $750 tax-free scholarship. Here is her math from gross pay to net pay, using 2026 figures.
       </p>
 
-      {/* Section 7 - How to Claim */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        How to Claim Education Credits: Form 8863
-      </h2>
+      <div style={calcBox}>
+{`Qualified expenses
+  Tuition and fees                 $4,600
+  Required books                  +  $350
+  Tax-free scholarship            -  $750
+  Qualified expenses               $4,200
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        To claim either education credit, you file{' '}
-        <a href="https://www.irs.gov/forms-pubs/about-form-8863" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          IRS Form 8863 (Education Credits)
-        </a>{' '}
-        with your tax return. You will also receive a <strong>Form 1098-T</strong> from your college, which shows the tuition amounts billed or paid during the year. This form is key &mdash; the IRS receives a copy too, so the amounts must match.
+American Opportunity Credit
+  100% of first $2,000             $2,000
+  25% of next $2,000              +  $500
+  Credit (capped at $4,000 used)   $2,500
+    Nonrefundable 60%              $1,500
+    Refundable 40%                 $1,000
+
+Federal income tax
+  Gross salary                    $40,000
+  Standard deduction             -$16,100
+  Taxable income                  $23,900
+  10% of first $12,400             $1,240
+  12% of next $11,500             +$1,380
+  Tax before credits               $2,620
+  Nonrefundable part             - $1,500
+  Refundable part                - $1,000
+  Tax after credits                  $120
+
+Payroll taxes (not reduced by credits)
+  Social Security 6.2%             $2,480
+  Medicare 1.45%                     $580
+
+Net pay for the year
+  Without the credit              $34,320
+  With the credit                 $36,820
+  Gain                             $2,500`}
+      </div>
+
+      <p style={p}>
+        Dana gets every dollar of the $2,500 because her tax before credits ($2,620) is larger than the nonrefundable part. Notice that the credit does nothing to Social Security or Medicare. Those{' '}
+        <a href="/blog/fica-taxes-explained" style={link}>FICA taxes</a> come out of every paycheck no matter what credits you claim.
+      </p>
+      <p style={p}>
+        If Dana were in a master&rsquo;s program instead, the AOC would be off the table. The LLC on the same $4,200 of tuition would be 20% of $4,200, or <strong>$840</strong>. Her books would not count unless the school required her to buy them from it as a condition of enrollment.
+      </p>
+      <p style={p}>
+        State tax does not change the federal credit, but it does change what she starts with. At $40,000 our calculator puts take-home pay at $34,320 in Texas, $33,539.40 in{' '}
+        <a href="/california" style={link}>California</a>, and $32,661.65 in{' '}
+        <a href="/new-york" style={link}>New York</a>. The $2,500 credit lands on top of each of those.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Steps to claim the credit:
+      <h2 style={h2}>Can you get the education credit in your paycheck instead of a refund?</h2>
+
+      <p style={p}>
+        Yes. Most people wait for a refund, but Form W-4 lets you count education credits now. The{' '}
+        <a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" {...ext} style={link}>current Form W-4</a> tells you to include education tax credits in Step 3, and its Step 3 Credits Worksheet has separate lines for the American opportunity credit and the lifetime learning credit. Your employer then withholds less federal income tax from each check.
+      </p>
+      <p style={p}>
+        For Dana, a $2,500 entry in Step 3 lowers her yearly withholding by about $2,500. Spread over 26 biweekly paychecks, that is roughly <strong>$96.15 more per check</strong>. Her federal withholding drops from about $100.77 a check to just a few dollars.
+      </p>
+      <p style={p}>
+        Two cautions apply. First, withholding cannot go below zero. At $20,000 a year there is only $390 of federal income tax to withhold, so the W-4 can move only $15 a check. The rest of the refundable $1,000 still arrives when you file. Second, only claim the credit on your W-4 if you are confident you will qualify. If you drop below half-time or your income rises past $90,000, you could owe money in April. Our guide to{' '}
+        <a href="/blog/understanding-your-w4" style={link}>filling out your W-4</a> walks through Step 3, and{' '}
+        <a href="/blog/how-to-calculate-federal-tax-withholding" style={link}>how federal withholding is calculated</a> shows where the number goes.
       </p>
 
-      <ol style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Gather your Form 1098-T from each school attended</li>
-        <li style={{ marginBottom: '0.5rem' }}>Collect receipts for books and supplies (for the AOC)</li>
-        <li style={{ marginBottom: '0.5rem' }}>Subtract any tax-free grants or scholarships from your eligible expenses</li>
-        <li style={{ marginBottom: '0.5rem' }}>Complete Form 8863 and attach it to your Form 1040</li>
-        <li style={{ marginBottom: '0.5rem' }}>The credit reduces your tax bill line by line on the 1040</li>
+      <h2 style={h2}>How does the income phase-out work?</h2>
+
+      <p style={p}>
+        The phase-out uses modified adjusted gross income (MAGI). For most W-2 workers, that is the wage figure in Box 1 of your W-2 plus any other income. Pre-tax 401(k) contributions are left out of Box 1, which is why they lower MAGI. The reduction is a straight line across the $10,000 range.
+      </p>
+
+      <div style={calcBox}>
+{`Single filer, MAGI $85,000
+  Upper limit                     $90,000
+  Minus MAGI                     -$85,000
+  Amount under the limit           $5,000
+  Divide by the $10,000 range        0.50
+  AOC: $2,500 x 0.50               $1,250
+  LLC: $2,000 x 0.50               $1,000`}
+      </div>
+
+      <h3 style={h3}>The 401(k) move that restores the full credit</h3>
+      <p style={p}>
+        Suppose you earn $85,000 and pay for your own AOC-eligible classes. If you put $5,000 into a traditional 401(k), your MAGI falls to $80,000 and the full $2,500 comes back. In our calculator, federal income tax before credits drops from $9,870 to $8,770. Add the bigger credit and your federal tax after credits goes from $8,620 to $6,270, a <strong>$2,350 drop</strong>.
+      </p>
+      <p style={p}>
+        Your take-home pay falls by $3,900 during the year ($68,627.50 to $64,727.50), because $5,000 goes to the 401(k) and only part of that is offset by lower withholding. The extra $1,250 of credit then comes back at filing time. Net cost to your wallet: <strong>$2,650 to move $5,000 into retirement savings</strong>. Our guide to{' '}
+        <a href="/blog/how-401k-contributions-affect-your-paycheck" style={link}>how 401(k) contributions affect your paycheck</a> shows the same math at other salaries. A Roth 401(k) would not help here, because Roth contributions stay in Box 1.
+      </p>
+
+      <h2 style={h2}>Who claims the credit, the parent or the student?</h2>
+
+      <ul style={ul}>
+        <li style={li}>
+          <strong>If the student is claimed as a dependent,</strong> only the parent can claim the credit. Expenses the student pays are treated as paid by the parent.
+        </li>
+        <li style={li}>
+          <strong>If no one claims the student,</strong> the student claims the credit on their own return.
+        </li>
+        <li style={li}>
+          <strong>Many students under 24 cannot get the refundable part.</strong> Publication 970 says a full-time student age 19 to 23 whose earned income is less than half of their own support, with a living parent, gets the AOC only as a nonrefundable credit. That is often worth little to a student with a small part-time job, which is why the credit usually belongs on the parents&rsquo; return.
+        </li>
+      </ul>
+      <p style={p}>
+        If parents earn too much to claim the credit, giving up the dependency claim so the student can take it is sometimes worth running through tax software both ways. It rarely helps a young full-time student, because of the refundability rule above.
+      </p>
+
+      <h2 style={h2}>Common mistakes and what they cost</h2>
+      <ul style={ul}>
+        <li style={li}>
+          <strong>Choosing the LLC when the AOC applies.</strong> On $4,200 of expenses, that turns $2,500 into $840. Cost: $1,660.
+        </li>
+        <li style={li}>
+          <strong>Letting a Pell grant soak up all the tuition.</strong> Publication 970 lets a student choose to treat part of a scholarship or Pell grant as taxable income, as if it paid for room and board. That frees up to $4,000 of tuition for the AOC. It helps only when expenses minus grants fall below $4,000, and the extra taxable income can cost more than it gains, so run both versions before filing.
+        </li>
+        <li style={li}>
+          <strong>Forgetting prepaid tuition.</strong> Tuition you pay in December for a term that starts in January, February, or March counts for the year you pay it, according to Publication 970. Paying the spring bill before December 31 can fill a year that would otherwise fall short of $4,000.
+        </li>
+        <li style={li}>
+          <strong>Trusting Form 1098-T blindly.</strong> The{' '}
+          <a href="https://www.irs.gov/forms-pubs/about-form-1098-t" {...ext} style={link}>1098-T</a> shows what the school billed or received, not what you can claim. Add required books it leaves out, and subtract grants it may not reflect.
+        </li>
+      </ul>
+
+      <h2 style={h2}>What about the student loan interest deduction?</h2>
+      <p style={p}>
+        Once school is over, the student loan interest deduction takes over. You can deduct up to $2,500 of interest a year whether or not you itemize. For 2026, it phases out between $85,000 and $100,000 of MAGI for single filers and between $175,000 and $205,000 for joint returns, per{' '}
+        <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" {...ext} style={link}>IRS Rev. Proc. 2025-32</a>, section 4.29. Because it is a deduction, a full $2,500 saves $300 in the 12% bracket and $550 in the 22% bracket. Your servicer reports the interest on{' '}
+        <a href="https://www.irs.gov/forms-pubs/about-form-1098-e" {...ext} style={link}>Form 1098-E</a>. If your employer helps repay your loans, see{' '}
+        <a href="/blog/student-loan-payments-and-your-paycheck" style={link}>student loan payments and your paycheck</a>.
+      </p>
+
+      <h2 style={h2}>How to claim the credit on your return</h2>
+      <ol style={ul}>
+        <li style={{ marginBottom: '0.5rem' }}>Get Form 1098-T from each school, usually by January 31.</li>
+        <li style={{ marginBottom: '0.5rem' }}>Add receipts for required books and supplies if you are claiming the AOC.</li>
+        <li style={{ marginBottom: '0.5rem' }}>Subtract tax-free grants, scholarships, and 529 withdrawals used for the same costs.</li>
+        <li style={{ marginBottom: '0.5rem' }}>
+          Fill out{' '}
+          <a href="https://www.irs.gov/forms-pubs/about-form-8863" {...ext} style={link}>Form 8863</a> and attach it to Form 1040. The nonrefundable part goes on Schedule 3 and the refundable part on Form 1040 itself.
+        </li>
+        <li style={{ marginBottom: '0.5rem' }}>Keep your records. The IRS reviews education credits closely.</li>
       </ol>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Tax software like TurboTax, H&amp;R Block, and FreeTaxUSA all walk you through Form 8863 automatically. If you input your 1098-T information, the software will calculate your credit and apply it for you.
+      {/* FAQ */}
+      <h2 style={h2}>Frequently asked questions</h2>
+
+      <h3 style={h3}>Can I claim both the American Opportunity and Lifetime Learning credits?</h3>
+      <p style={p}>
+        Not for the same student in the same year. You can claim the AOC for one student and the LLC for another on the same return. Remember that the LLC is capped at $2,000 per return no matter how many students it covers, while the AOC is $2,500 per student.
       </p>
 
-      {/* Section 8 - Student Loan Interest */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        Bonus: The Student Loan Interest Deduction
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Even if you don&rsquo;t qualify for an education credit &mdash; or if you&rsquo;re past the first four years &mdash; you may be able to deduct up to <strong>$2,500 in student loan interest</strong> each year. This is an <em>above-the-line deduction</em>, meaning you can take it whether you itemize or take the standard deduction.
+      <h3 style={h3}>Can I get the American Opportunity Credit if I owe no tax?</h3>
+      <p style={p}>
+        Yes, up to $1,000 of it, because 40% is refundable. A student under 24 who is a full-time student and does not provide half of their own support through earned income generally cannot get the refundable part. The LLC never pays out more than the tax you owe.
       </p>
 
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Phase-out for the student loan interest deduction (2026):
+      <h3 style={h3}>What are the 2026 income limits for education credits?</h3>
+      <p style={p}>
+        Both credits phase out between $80,000 and $90,000 of MAGI for single and head of household filers, and between $160,000 and $180,000 for married couples filing jointly. Married filing separately cannot claim either credit. These limits are fixed in law and did not change for 2026.
       </p>
 
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.5rem' }}>Single filers: full deduction under $85,000, phases out between $85,000&ndash;$100,000</li>
-        <li style={{ marginBottom: '0.5rem' }}>Married filing jointly: full deduction under $170,000, phases out between $170,000&ndash;$200,000</li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Your loan servicer will send you a{' '}
-        <a href="https://www.irs.gov/forms-pubs/about-form-1098-e" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'underline' }}>
-          Form 1098-E
-        </a>{' '}
-        reporting how much interest you paid. At 22% federal income tax, a full $2,500 deduction saves you <strong>$550 in taxes</strong>.
-      </p>
-
-      {/* Section 9 - State credits */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        State-Level Education Tax Breaks
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Federal credits are only part of the picture. Many states offer their own education deductions or credits on top of federal benefits:
-      </p>
-
-      <ul style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem', paddingLeft: '1.5rem' }}>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>529 Plan Deductions:</strong> Most states that have income taxes allow you to deduct contributions to a 529 college savings plan. For example,{' '}
-          <a href="/new-york" style={{ color: '#2563eb', textDecoration: 'underline' }}>New York</a>{' '}
-          lets you deduct up to $5,000 ($10,000 married) per year from state income.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Indiana:</strong> Offers a 20% state tax credit on the first $5,000 contributed to a 529 plan ($1,000 maximum credit).
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>Illinois, Michigan, Wisconsin:</strong> Offer state deductions for college tuition in addition to federal credits.
-        </li>
-        <li style={{ marginBottom: '0.75rem' }}>
-          <strong>No state income tax states:</strong> Residents of{' '}
-          <a href="/texas" style={{ color: '#2563eb', textDecoration: 'underline' }}>Texas</a>,{' '}
-          <a href="/florida" style={{ color: '#2563eb', textDecoration: 'underline' }}>Florida</a>,
-          and other no-income-tax states still get the full federal credits &mdash; they just have no state return to file.
-        </li>
-      </ul>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Check your state&rsquo;s department of revenue website to see what education benefits are available where you live.
-      </p>
-
-      {/* Section 10 - Bottom Line */}
-      <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: '#1e293b', marginTop: '2.5rem', marginBottom: '0.75rem' }}>
-        The Bottom Line
-      </h2>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Education tax credits are some of the most valuable credits the IRS offers &mdash; and millions of eligible families leave them unclaimed every year. If you or your child is in college, start with the American Opportunity Credit. It offers the highest value ($2,500) and a partial refund even if you owe no taxes.
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        If you are in graduate school, taking professional development courses, or attending part-time, the Lifetime Learning Credit is your path to up to $2,000 off your tax bill with no expiration date.
-      </p>
-
-      <p style={{ fontSize: '1.0625rem', lineHeight: 1.75, color: '#1e293b', marginBottom: '1.5rem' }}>
-        Either way, keep your Form 1098-T and all tuition receipts, subtract your tax-free grants and scholarships from your qualified expenses, and claim your credit on Form 8863 when you file.
+      <h3 style={h3}>Can I claim an education credit for job training or a single class?</h3>
+      <p style={p}>
+        Yes, through the Lifetime Learning Credit, as long as the class is at an eligible school and helps you get or improve job skills. You do not need to be working toward a degree. The AOC requires half-time enrollment in a degree or credential program.
       </p>
 
       {/* CTA */}
@@ -506,10 +464,10 @@ export default function EducationTaxCredits2026() {
         }}
       >
         <p style={{ fontSize: '1.125rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.75rem' }}>
-          See Your Full After-Tax Paycheck
+          See Your Federal Tax Before Credits
         </p>
         <p style={{ fontSize: '0.9375rem', color: '#475569', marginBottom: '1rem', lineHeight: 1.6 }}>
-          Whether you are a student or a working professional, our free paycheck calculator shows exactly what you take home in every state.
+          Enter your salary and state to see your federal income tax for 2026. If it is over $1,500, you can use the full American Opportunity Credit.
         </p>
         <a
           href="/"
@@ -534,22 +492,31 @@ export default function EducationTaxCredits2026() {
       </h3>
       <ul style={{ fontSize: '0.875rem', lineHeight: 1.75, color: '#475569', paddingLeft: '1.5rem', marginBottom: '2rem' }}>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/publications/p970" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS Publication 970 &mdash; Tax Benefits for Education</a>
+          <a href="https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-and-llc" {...ext} style={{ color: '#2563eb' }}>IRS: Education Credits, AOTC and LLC</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/credits-deductions/individuals/education-credits-aoc-llc" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS &mdash; Education Credits: American Opportunity and Lifetime Learning Credits</a>
+          <a href="https://www.irs.gov/publications/p970" {...ext} style={{ color: '#2563eb' }}>IRS Publication 970, Tax Benefits for Education</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/forms-pubs/about-form-8863" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS Form 8863 &mdash; Education Credits</a>
+          <a href="https://www.irs.gov/tax-professionals/eitc-central/new-social-security-number-requirements-for-education-tax-credits" {...ext} style={{ color: '#2563eb' }}>IRS: New Social Security Number Requirements for Education Tax Credits</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://www.irs.gov/forms-pubs/about-form-1098-e" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>IRS Form 1098-E &mdash; Student Loan Interest Statement</a>
+          <a href="https://www.irs.gov/credits-deductions/individuals/qualified-education-expenses" {...ext} style={{ color: '#2563eb' }}>IRS: Qualified Education Expenses</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://nces.ed.gov/fastfacts/display.asp?id=76" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>National Center for Education Statistics &mdash; Tuition Costs of Colleges and Universities</a>
+          <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" {...ext} style={{ color: '#2563eb' }}>IRS Rev. Proc. 2025-32, 2026 inflation adjustments (section 4.29, education loan interest)</a>
         </li>
         <li style={{ marginBottom: '0.375rem' }}>
-          <a href="https://taxfoundation.org/data/all/federal/education-tax-breaks/" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>Tax Foundation &mdash; Education Tax Breaks</a>
+          <a href="https://www.irs.gov/pub/irs-pdf/fw4.pdf" {...ext} style={{ color: '#2563eb' }}>IRS Form W-4, Employee&rsquo;s Withholding Certificate (Step 3 Credits Worksheet)</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/forms-pubs/about-form-8863" {...ext} style={{ color: '#2563eb' }}>IRS Form 8863, Education Credits</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/forms-pubs/about-form-1098-t" {...ext} style={{ color: '#2563eb' }}>IRS Form 1098-T, Tuition Statement</a>
+        </li>
+        <li style={{ marginBottom: '0.375rem' }}>
+          <a href="https://www.irs.gov/forms-pubs/about-form-1098-e" {...ext} style={{ color: '#2563eb' }}>IRS Form 1098-E, Student Loan Interest Statement</a>
         </li>
       </ul>
 
