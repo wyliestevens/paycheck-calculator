@@ -1239,6 +1239,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#059669',
     heroIcon: 'H',
   },
+  {
+    title: '$200,000 Salary After Taxes in 2026: Take-Home Pay in All 50 States',
+    slug: '200000-salary-after-taxes-by-state',
+    publishDate: '2026-12-28',
+    excerpt: 'A single filer earning $200,000 keeps $148,927 in a no-tax state in 2026, about $5,728 every two weeks, and $131,137 in Oregon. All 50 states, why your last two checks of the year are $477 bigger, and the bonus and 401(k) math at this income.',
+    keywords: '$200000 salary after taxes, 200k salary take home pay 2026, $200k after taxes by state, 200000 a year biweekly paycheck, how much is 200k after taxes, 200k a year monthly take home, 200k salary tax bracket, social security cap paycheck increase',
+    readingTime: '12 min read',
+    heroColor: '#4f46e5',
+    heroIcon: '$',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
