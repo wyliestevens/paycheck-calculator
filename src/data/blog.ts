@@ -1249,6 +1249,16 @@ export const blogPosts: BlogPost[] = [
     heroColor: '#4f46e5',
     heroIcon: '$',
   },
+  {
+    title: '$120,000 Salary After Taxes in 2026: Take-Home Pay in All 50 States',
+    slug: '120000-salary-after-taxes-by-state',
+    publishDate: '2026-12-30',
+    excerpt: 'A single filer earning $120,000 keeps $93,250 in a no-tax state in 2026, about $3,587 every two weeks, and $83,291 in Oregon. All 50 states, the $1,800 left before the 24% bracket, and what a 401(k) really costs at this income.',
+    keywords: '$120000 salary after taxes, 120k salary take home pay 2026, $120k after taxes by state, 120000 a year biweekly paycheck, how much is 120k after taxes, 120k a year monthly take home, 120k salary tax bracket, 120k a year hourly',
+    readingTime: '11 min read',
+    heroColor: '#0891b2',
+    heroIcon: '$',
+  },
 ]
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
