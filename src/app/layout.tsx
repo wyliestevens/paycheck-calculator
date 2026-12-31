@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Fraunces, Figtree, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-import RotatingBanner from '@/components/RotatingBanner'
 import { organizationSchema, websiteSchema } from '@/lib/seo'
 
 const fraunces = Fraunces({
@@ -104,9 +103,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main className="site-main">
           {children}
-          <div className="container">
-            <RotatingBanner />
-          </div>
         </main>
 
         <footer className="site-footer">
